@@ -1,0 +1,6 @@
+.openai/
+glafit-ss-website/.openai/
+glafit-ss-website/.sites-runtime/
+node_modules/
+.DS_Store
+Thumbs.db
