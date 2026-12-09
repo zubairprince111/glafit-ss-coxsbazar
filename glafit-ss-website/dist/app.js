@@ -65,17 +65,34 @@ if (featureTabs.length) {
     }
   };
   const fVideos = document.querySelectorAll('[data-feature-media]');
+  const fSection = document.querySelector('#features');
   const fTitle = document.querySelector('#feature-title');
   const fDesc = document.querySelector('#feature-desc');
   const fS1 = document.querySelector('#feature-stat-1');
   const fL1 = document.querySelector('#feature-label-1');
   const fS2 = document.querySelector('#feature-stat-2');
   const fL2 = document.querySelector('#feature-label-2');
+  let activeFeatureKey = 'motor';
+  let featuresInView = true;
+
+  function syncFeatureVideos(resetTime = false) {
+    fVideos.forEach(video => {
+      const isMatch = video.dataset.featureMedia === activeFeatureKey;
+      video.classList.toggle('is-active', isMatch);
+      if (isMatch && featuresInView) {
+        if (resetTime) video.currentTime = 0;
+        if (video.paused) video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }
 
   featureTabs.forEach(tab => tab.addEventListener('click', () => {
     const key = tab.dataset.featureTab;
     const data = features[key];
     if (!data) return;
+    activeFeatureKey = key;
     featureTabs.forEach(t => {
       const active = t === tab;
       t.classList.toggle('active', active);
@@ -87,17 +104,27 @@ if (featureTabs.length) {
     fL1.textContent = data.label1;
     fS2.textContent = data.stat2;
     fL2.textContent = data.label2;
-    fVideos.forEach(video => {
-      const isMatch = video.dataset.featureMedia === key;
-      video.classList.toggle('is-active', isMatch);
-      if (isMatch) {
-        video.currentTime = 0;
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    });
+    syncFeatureVideos(true);
   }));
+
+  if (fSection && 'IntersectionObserver' in window) {
+    const vidObs = new IntersectionObserver(entries => {
+      featuresInView = entries.some(e => e.isIntersecting);
+      syncFeatureVideos(false);
+    }, { rootMargin: '120px 0px' });
+    vidObs.observe(fSection);
+  }
+}
+
+/* Pause hotel hero video when scrolled out of view */
+const hotelHeroVideo = document.querySelector('#hotel-hero-video');
+if (hotelHeroVideo && 'IntersectionObserver' in window) {
+  const heroVidObs = new IntersectionObserver(entries => {
+    const visible = entries.some(e => e.isIntersecting);
+    if (visible) { if (hotelHeroVideo.paused) hotelHeroVideo.play().catch(() => {}); }
+    else if (!hotelHeroVideo.paused) { hotelHeroVideo.pause(); }
+  }, { rootMargin: '100px 0px' });
+  heroVidObs.observe(hotelHeroVideo);
 }
 
 /* Interactive app phone cutout switcher */
