@@ -101,6 +101,17 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 .nav-right { gap: 20px; flex-shrink: 0; }
 .wordmark { display: inline-flex; align-items: center; }
 .brand-logo { height: 28px; width: auto; display: block; }
+.brand-wordmark {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+}
+.brand-wordmark .brand-amp { font-weight: 500; margin: 0 1px; color: var(--blue); }
 .nav-secondary { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; color: #222; }
 .nav-secondary > a { padding: 6px 0; white-space: nowrap; transition: color .18s; }
 .nav-secondary > a:hover, .nav-secondary > a[aria-current=page] { color: var(--blue); }
@@ -798,11 +809,23 @@ model-viewer#ss-model:active { cursor: grabbing; }
 .faqs details[open] summary:after { content: '−'; }
 .faqs details p { font-size: 15px; color: var(--muted); padding: 0 24px 20px 0; }
 
-/* Minimal Monumental Black Footer with Animated 1209.mp4 Logo */
+/* Minimal Monumental Black Footer */
 #footer { background: #000000; color: var(--white); position: relative; }
-.footer-inner { max-width: var(--maxw); margin: 0 auto; padding: clamp(44px, 6vw, 84px) var(--gutter) 32px; }
-.footer-hero-brand { display: flex; justify-content: center; align-items: center; margin-bottom: clamp(28px, 4vw, 52px); transition: opacity .25s; }
-.footer-hero-brand:hover { opacity: .9; }
+.footer-inner { max-width: var(--maxw); margin: 0 auto; padding: clamp(64px, 8vw, 120px) var(--gutter) 32px; }
+.footer-hero-brand { display: flex; justify-content: center; align-items: center; margin-bottom: clamp(48px, 6vw, 84px); transition: opacity .25s; }
+.footer-hero-brand:hover { opacity: .88; }
+.footer-wordmark-xl {
+  font-family: var(--display);
+  font-size: clamp(84px, 16vw, 220px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .9;
+  color: var(--white);
+  display: inline-flex;
+  align-items: baseline;
+  user-select: none;
+}
+.footer-wordmark-xl .brand-amp { font-weight: 500; margin: 0 .02em; color: var(--blue-bright); }
 .footer-logo-xl { width: min(680px, 76vw); height: auto; display: block; }
 .footer-logo-video {
   width: min(880px, 92vw);
