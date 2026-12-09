@@ -4,7 +4,7 @@ const current = name => page === name ? ' aria-current="page"' : '';
 
 document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="glafit Bangladesh home"><img class="brand-logo" src="assets/glafit-logo-black.png?v=3" alt="glafit Bangladesh" width="133" height="34"></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="hotels.html"${current('hotels')}>For hotels</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
 
-document.querySelector('#footer').innerHTML = `<div class="footer-inner"><a class="footer-hero-brand" href="index.html" aria-label="glafit Bangladesh home"><img class="footer-logo-xl" src="assets/glafit-logo-white.png?v=3" alt="glafit Bangladesh"></a><div class="footer-bottom"><p>© ${new Date().getFullYear()} glafit Bangladesh · Cox’s Bazar</p><p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div></div>`;
+document.querySelector('#footer').innerHTML = `<div class="footer-inner"><a class="footer-hero-brand" href="index.html" aria-label="glafit Bangladesh home"><video id="footer-logo-video" class="footer-logo-video" src="assets/footer-logo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="glafit Bangladesh animated logo"></video></a><div class="footer-bottom"><p>© ${new Date().getFullYear()} glafit Bangladesh · Cox’s Bazar</p><p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div></div>`;
 
 /* Smooth animated ocean wave transitions */
 document.querySelectorAll('[data-tide]').forEach(node => {
@@ -116,16 +116,18 @@ if (featureTabs.length) {
   }
 }
 
-/* Pause hotel hero video when scrolled out of view */
-const hotelHeroVideo = document.querySelector('#hotel-hero-video');
-if (hotelHeroVideo && 'IntersectionObserver' in window) {
-  const heroVidObs = new IntersectionObserver(entries => {
-    const visible = entries.some(e => e.isIntersecting);
-    if (visible) { if (hotelHeroVideo.paused) hotelHeroVideo.play().catch(() => {}); }
-    else if (!hotelHeroVideo.paused) { hotelHeroVideo.pause(); }
-  }, { rootMargin: '100px 0px' });
-  heroVidObs.observe(hotelHeroVideo);
-}
+/* Pause hotel hero & footer videos when scrolled out of view */
+['#hotel-hero-video', '#footer-logo-video'].forEach(sel => {
+  const vid = document.querySelector(sel);
+  if (vid && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      const visible = entries.some(e => e.isIntersecting);
+      if (visible) { if (vid.paused) vid.play().catch(() => {}); }
+      else if (!vid.paused) { vid.pause(); }
+    }, { rootMargin: '140px 0px' });
+    obs.observe(vid);
+  }
+});
 
 /* Interactive app phone cutout switcher */
 const appTabs = document.querySelectorAll('[data-app-tab]');

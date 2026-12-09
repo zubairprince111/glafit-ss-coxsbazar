@@ -797,12 +797,23 @@ model-viewer#ss-model:active { cursor: grabbing; }
 .faqs details[open] summary:after { content: '−'; }
 .faqs details p { font-size: 15px; color: var(--muted); padding: 0 24px 20px 0; }
 
-/* Minimal Monumental Black Footer */
-#footer { background: var(--black); color: var(--white); position: relative; }
-.footer-inner { max-width: var(--maxw); margin: 0 auto; padding: clamp(72px, 9vw, 132px) var(--gutter) 32px; }
-.footer-hero-brand { display: flex; justify-content: center; align-items: center; margin-bottom: clamp(56px, 7vw, 96px); transition: opacity .25s; }
-.footer-hero-brand:hover { opacity: .88; }
+/* Minimal Monumental Black Footer with Animated 1209.mp4 Logo */
+#footer { background: var(--black); color: var(--white); position: relative; contain: layout paint style; }
+.footer-inner { max-width: var(--maxw); margin: 0 auto; padding: clamp(44px, 6vw, 84px) var(--gutter) 32px; }
+.footer-hero-brand { display: flex; justify-content: center; align-items: center; margin-bottom: clamp(28px, 4vw, 52px); transition: opacity .25s; }
+.footer-hero-brand:hover { opacity: .9; }
 .footer-logo-xl { width: min(680px, 76vw); height: auto; display: block; }
+.footer-logo-video {
+  width: min(880px, 92vw);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
 .footer-bottom { border-top: 1px solid var(--dark-line); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12.5px; color: #777; }
 .footer-bottom a { color: #aaa; transition: color .18s; }
 .footer-bottom a:hover { color: var(--white); }
