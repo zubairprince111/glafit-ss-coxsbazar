@@ -351,8 +351,9 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 .earning-figure {
   display: block;
   font-family: var(--display);
-  font-size: clamp(68px, 8.2vw, 124px);
+  font-size: clamp(54px, 6.4vw, 98px);
   font-weight: 700;
+  white-space: nowrap;
   letter-spacing: -.055em;
   line-height: .96;
   color: var(--black);
