@@ -2278,6 +2278,22 @@ model-viewer#ss-model:active { cursor: grabbing; }
   color: var(--muted);
 }
 
+.rent-video-card {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(18px, 2.2vw, 26px);
+  overflow: hidden;
+  background: #0a0b0d;
+  border: 1.5px solid rgba(2, 132, 199, .18);
+  box-shadow: 0 20px 48px rgba(10, 38, 71, .14);
+  margin-bottom: clamp(36px, 4.8vw, 64px);
+}
+.rent-video-card video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .rent-book-card {
   background: var(--white);
   border: 1px solid var(--line);
