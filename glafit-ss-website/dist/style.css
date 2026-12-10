@@ -316,6 +316,20 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 .tide-hero-to-banner .tide-fill-front { display: none; }
 .tide-hero-to-banner .tide-crest { display: none; }
 
+/* Partnership Page — Full-Bleed ৳২১ লাখ/বছর Hero Banner */
+.hotel-hero-banner {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(90deg, #F8D59B 0%, #E2AE86 50%, #ECB37E 100%);
+  padding-top: clamp(64px, 5.2vw, 82px);
+  line-height: 0;
+}
+.hotel-hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hotel-highlight-bleed {
   position: relative;
   z-index: 6;
