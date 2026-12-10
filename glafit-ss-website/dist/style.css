@@ -2620,17 +2620,31 @@ body.partner-locked #footer {
   .marine-leaflet-map { height: clamp(300px, 76vw, 400px); }
   .station-marker { width: 36px; height: 36px; }
   .map-fit-btn { top: 10px; right: 10px; padding: 7px 12px; font-size: 12px; }
+  .trip-comparison { padding: 42px 0; }
+  .compare-heading { margin-bottom: 18px; gap: 12px; }
+  .compare-heading p { font-size: 14px; margin-top: 6px; }
+  .trip-layout { gap: 18px; }
+  .trip-distance-presets { margin-bottom: 8px; }
+  .trip-field-heading { margin: 14px 0 8px; padding-top: 10px; }
+  .trip-field-heading h3 { font-size: 15.5px; }
+  .trip-field > span { font-size: 11px; margin-bottom: 3px; }
+  .trip-field > div { height: 38px; padding: 0 8px; border-radius: 8px; font-size: 11.5px; }
+  .trip-field input { font-size: 15px; }
+  .trip-field select { font-size: 12.5px; padding: 8px 24px 8px 8px; }
+  .trip-reset { margin-top: 12px; }
   .trip-input-panel input[type=range]::-webkit-slider-thumb { width: 24px; height: 24px; }
   .trip-input-panel input[type=range]::-moz-range-thumb { width: 22px; height: 22px; }
   .trip-mobile-live {
-    position: sticky; top: 72px; z-index: 24; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px;
-    padding: 12px 14px; margin-bottom: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+    position: sticky; top: 66px; z-index: 24; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 10px;
+    padding: 9px 12px; margin-bottom: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
   }
   .trip-mobile-live span { font-size: 11px; color: var(--muted); display: block; }
-  .trip-mobile-live strong { font-family: var(--display); font-size: 19px; color: var(--blue); }
+  .trip-mobile-live strong { font-family: var(--display); font-size: 18px; color: var(--blue); }
   .trip-mobile-live > div:nth-child(2) strong { color: var(--ink); }
   .trip-mobile-live > a { font-size: 12px; color: var(--blue); }
-  .trip-result-panel { padding: 22px 18px; }
+  .trip-result-panel { padding: 16px 14px; }
+  .trip-cost-breakdown > div { padding: 3px 0; }
+  .trip-assumptions { margin-top: 16px; }
   .hotel-cards-stage { padding: 40px 0 48px; }
   .earning-card { padding: 34px 18px 22px; border-radius: 20px; }
   .hotel-zero-card { padding: 34px 18px 22px; border-radius: 20px; }
@@ -2643,6 +2657,15 @@ body.partner-locked #footer {
   .earning-figure-art { height: auto; width: 100%; max-height: 104px; }
   .earning-spark.spark-left { left: -2px; width: 22px; }
   .earning-spark.spark-right { right: -2px; width: 26px; }
+  .rent-pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 12px; margin-top: 32px; margin-bottom: 16px; }
+  .rent-price-card { padding: 18px 6px 8px; border-radius: 14px; }
+  .rent-price-pill { top: -14px; padding: 4px 10px 5px; border-radius: 10px; }
+  .rent-price-pill span { font-size: 11.5px; white-space: nowrap; }
+  .rent-price-wrap { padding: 0 12px; margin: 4px 0 -10px; }
+  .rent-price-card .earning-spark.spark-left { width: 15px; left: -2px; top: 0; }
+  .rent-price-card .earning-spark.spark-right { width: 18px; right: -2px; top: 0; }
+  .rent-price-num { font-size: clamp(32px, 9.2vw, 44px); -webkit-text-stroke: 6px #063878; filter: drop-shadow(0 4px 0 #02214b) drop-shadow(0 8px 12px rgba(3, 28, 66, .24)); }
+  .rent-price-num::before { -webkit-text-stroke: 6px #032556; transform: translate(0, 2px); }
   .earning-yellow-pill { padding: 7px 16px; }
   .earning-yellow-pill span { font-size: clamp(15.5px, 4.2vw, 20px); }
   .hotel-trial-section { padding: 20px 0 56px; }
@@ -2663,9 +2686,9 @@ body.partner-locked #footer {
 
 @media (max-width: 520px) {
   .spec-strip { gap: 20px 16px; }
-  .trip-input-grid { grid-template-columns: 1fr; }
-  .trip-outcome-row { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .trip-outcome-row > div > strong { font-size: clamp(34px, 9.5vw, 48px); }
+  .trip-input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .trip-outcome-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .trip-outcome-row > div > strong { font-size: clamp(28px, 8vw, 38px); }
   .trip-price-pair { gap: 12px; }
   .trip-price-pair strong { font-size: clamp(22px, 6.4vw, 30px); }
   .trip-qty-input { width: 82px; font-size: 22px; padding: 4px 10px; }
