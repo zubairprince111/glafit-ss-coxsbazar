@@ -37,7 +37,14 @@ updateHeader();
 let dialogTrigger;
 document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
   dialogTrigger = button;
-  document.querySelector(`#${button.dataset.open}-dialog`).showModal();
+  const dlg = document.querySelector(`#${button.dataset.open}-dialog`);
+  if (button.dataset.trialEnquiry === 'true') {
+    const msgField = dlg?.querySelector('textarea[name="message"]');
+    if (msgField && !msgField.value.trim()) {
+      msgField.value = 'আমরা আমাদের হোটেলে ৭ দিনের বিজনেস ট্রায়াল নিয়ে আলোচনা করতে আগ্রহী।';
+    }
+  }
+  dlg.showModal();
   document.body.classList.add('dialog-open');
 }));
 document.querySelectorAll('dialog').forEach(dialog => {
