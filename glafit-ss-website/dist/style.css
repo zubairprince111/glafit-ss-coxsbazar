@@ -2109,6 +2109,29 @@ model-viewer#ss-model:active { cursor: grabbing; }
   transform: translateY(-2px);
 }
 
+.rent-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(34px, 3.4vw, 44px) clamp(18px, 2.2vw, 28px);
+  margin-top: clamp(44px, 4.4vw, 56px);
+}
+.rent-price-card {
+  padding: clamp(36px, 3.2vw, 46px) clamp(18px, 2vw, 28px) clamp(22px, 2vw, 28px);
+}
+.rent-price-wrap {
+  padding: 6px clamp(32px, 3.4vw, 52px);
+}
+.rent-price-num {
+  font-size: clamp(66px, 6.8vw, 108px);
+  -webkit-text-stroke: 12px #063878;
+}
+.rent-price-num::before {
+  -webkit-text-stroke: 12px #032556;
+}
+.rent-price-label {
+  margin-top: 14px;
+  font-size: clamp(18px, 1.7vw, 24px);
+}
 .rent-flow-section {
   margin-top: 64px;
 }
@@ -2475,6 +2498,9 @@ body.partner-locked #footer {
   .partner-video-copy h1 { white-space: normal; font-size: clamp(28px, 7.2vw, 52px); }
   .spec-strip { grid-template-columns: repeat(2, 1fr); }
   .app-grid, .app-pop-card, .hotel-earnings-grid, .hotel-modes-grid, .hotel-zero-body, .hotel-trial-grid, .trip-layout, .partner-split-grid, .faq-grid, .rent-steps-grid, .rent-book-fields { grid-template-columns: 1fr; gap: 28px; }
+  .rent-pricing-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
+  .rent-price-num { font-size: clamp(58px, 16vw, 84px); -webkit-text-stroke: 9px #063878; }
+  .rent-price-num::before { -webkit-text-stroke: 9px #032556; }
   .rent-flow-track { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
   .rent-flow-card { width: 100%; max-width: 560px; }
   .rent-flow-arrow { transform: rotate(90deg); width: 36px; height: 36px; }
