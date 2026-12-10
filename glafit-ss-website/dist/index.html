@@ -7,8 +7,8 @@
   <title>B&amp;K — glafit SS in Cox’s Bazar</title>
   <meta name="description" content="B&amp;K electric bike rentals in Cox’s Bazar, Bangladesh — featuring the glafit SS with Musashi electric drive, 3D interactive view, trip cost calculator, and hotel partnerships.">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=29">
-  <script src="app.js?v=24" defer></script>
+  <link rel="stylesheet" href="style.css?v=30">
+  <script src="app.js?v=25" defer></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,9 +30,9 @@
       </div>
       <div class="spec-strip reveal">
         <div><strong>70 km/h</strong><span>Top speed</span></div>
-        <div><strong>140 km</strong><span>2 batteries included (70 km each)</span></div>
+        <div><strong>70 km</strong><span>Per full LFP charge</span></div>
         <div><strong>4.2 kW</strong><span>Peak output</span></div>
-        <div><strong>৳750</strong><span>Daily rental · 2 batteries incl.</span></div>
+        <div><strong>৳490</strong><span>B2B fleet base · up to ৳690 guest rent</span></div>
       </div>
       <div class="stage-links reveal">
         <button class="inline-link" data-open="specs">View all specifications →</button>
@@ -163,7 +163,7 @@
       <div class="compare-heading reveal">
         <div>
           <h2 id="compare-title">Electric vs. Petrol</h2>
-          <p>Every ৳750 rental includes 2 batteries (1 initial + 1 backup) covering up to 140 km.</p>
+          <p>Bike body rented separately (no batteries included) — battery charges billed on demand at ৳120 per full charge.</p>
         </div>
         <div class="trip-mode" role="group" aria-label="Costs to compare">
           <button data-trip-mode="rental" class="active" aria-pressed="true">Rental + energy</button>
@@ -172,7 +172,7 @@
       </div>
 
       <div class="trip-mobile-live" aria-label="Current trip totals">
-        <div><span>glafit</span><strong id="trip-live-ev">৳750</strong></div>
+        <div><span>glafit</span><strong id="trip-live-ev">৳930</strong></div>
         <div><span>Petrol</span><strong id="trip-live-petrol">৳2,060</strong></div>
         <a href="#trip-results">Breakdown</a>
       </div>
@@ -182,17 +182,17 @@
           <label class="trip-distance-label" for="trip-distance"><span>Distance</span><output id="trip-distance-output" for="trip-distance">140 km</output></label>
           <input type="range" id="trip-distance" min="0" max="300" step="5" value="140" aria-label="Trip distance in kilometres">
           <div class="trip-distance-presets" role="group" aria-label="Distance presets">
-            <button data-trip-distance="60">60 km</button>
-            <button data-trip-distance="140">140 km · 2 batteries</button>
+            <button data-trip-distance="70">70 km</button>
+            <button data-trip-distance="140">140 km</button>
             <button data-trip-distance="210">210 km</button>
           </div>
 
-          <div class="trip-field-heading"><h3>glafit SS</h3><span>2 Batteries Incl.</span></div>
+          <div class="trip-field-heading"><h3>glafit SS</h3><span>Battery Separate</span></div>
           <div class="trip-input-grid">
-            <label class="trip-field trip-rent-field"><span>Rental (2 batteries)</span><div><span>৳</span><input id="trip-ev-rental" type="number" min="0" max="100000" step="0.01" value="750" required inputmode="decimal"></div></label>
-            <label class="trip-field"><span>Extra swap / charge</span><div><span>৳</span><input id="trip-charge-price" type="number" min="0" max="10000" step="0.01" value="60" required inputmode="decimal"></div></label>
-            <label class="trip-field"><span>Range / battery</span><div><input id="trip-range" type="number" min="1" max="1000" step="0.1" value="70" required inputmode="decimal"><span>km</span></div></label>
-            <label class="trip-field"><span>Extra billing</span><div class="trip-select-wrap"><select id="trip-billing"><option value="whole">Whole swaps</option><option value="used">Energy used</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div></label>
+            <label class="trip-field trip-rent-field"><span>Bike rental (body only)</span><div><span>৳</span><input id="trip-ev-rental" type="number" min="0" max="100000" step="0.01" value="690" required inputmode="decimal"></div></label>
+            <label class="trip-field"><span>Full charge / swap</span><div><span>৳</span><input id="trip-charge-price" type="number" min="0" max="10000" step="0.01" value="120" required inputmode="decimal"></div></label>
+            <label class="trip-field"><span>Range / charge</span><div><input id="trip-range" type="number" min="1" max="1000" step="0.1" value="70" required inputmode="decimal"><span>km</span></div></label>
+            <label class="trip-field"><span>Energy billing</span><div class="trip-select-wrap"><select id="trip-billing"><option value="whole">Whole charges</option><option value="used">Energy used</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div></label>
           </div>
 
           <div class="trip-field-heading"><h3>Petrol bike</h3><span>Fuel Extra</span></div>
@@ -206,17 +206,17 @@
         </div>
 
         <div class="trip-result-panel" id="trip-results">
-          <div class="trip-result-top"><span id="trip-scope">RENTAL + ENERGY</span><span id="trip-summary-distance">140 km · 2 batteries incl.</span></div>
+          <div class="trip-result-top"><span id="trip-scope">RENTAL + ENERGY</span><span id="trip-summary-distance">140 km of riding</span></div>
           <div class="trip-outcome-row">
-            <div><p id="trip-difference-label">Estimated EV saving</p><strong id="trip-difference">৳1,310</strong></div>
+            <div><p id="trip-difference-label">Estimated EV saving</p><strong id="trip-difference">৳1,130</strong></div>
             <div class="trip-ring">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trip-ring-track"/><circle cx="60" cy="60" r="50" id="trip-ring-fill" stroke-dasharray="314.159" stroke-dashoffset="114.37"/></svg>
-              <div><strong id="trip-percent">63.6%</strong><span id="trip-percent-label">LESS</span></div>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trip-ring-track"/><circle cx="60" cy="60" r="50" id="trip-ring-fill" stroke-dasharray="314.159" stroke-dashoffset="141.7"/></svg>
+              <div><strong id="trip-percent">54.9%</strong><span id="trip-percent-label">LESS</span></div>
             </div>
           </div>
-          <p class="trip-outcome-copy" id="trip-outcome">2 batteries cover your whole trip — zero extra fuel cost.</p>
+          <p class="trip-outcome-copy" id="trip-outcome">Less on the ride. More for your day.</p>
           <div class="trip-price-pair">
-            <div><span>glafit SS</span><strong id="trip-ev-total">৳750</strong><small id="trip-ev-usage">2 batteries included (up to 140 km)</small></div>
+            <div><span>glafit SS</span><strong id="trip-ev-total">৳930</strong><small id="trip-ev-usage">2 full charges</small></div>
             <div><span>Petrol bike</span><strong id="trip-petrol-total">৳2,060</strong><small id="trip-petrol-usage">3.5 litres of petrol</small></div>
           </div>
           <div class="trip-cost-chart" role="group" aria-label="Cost bar comparison">
@@ -224,8 +224,8 @@
             <div class="trip-chart-row"><span>Petrol</span><div class="trip-bar-track"><i class="trip-rent-bar" id="trip-petrol-rent-bar"></i><i class="trip-petrol-bar" id="trip-petrol-energy-bar"></i></div></div>
           </div>
           <div class="trip-cost-breakdown">
-            <div><span>Rental</span><b id="trip-ev-rent-result">৳750</b><b id="trip-petrol-rent-result">৳1,500</b></div>
-            <div><span>Extra energy</span><b id="trip-ev-energy-result">৳0 (2 incl.)</b><b id="trip-petrol-energy-result">৳560</b></div>
+            <div><span>Rental</span><b id="trip-ev-rent-result">৳690</b><b id="trip-petrol-rent-result">৳1,500</b></div>
+            <div><span>Energy</span><b id="trip-ev-energy-result">৳240</b><b id="trip-petrol-energy-result">৳560</b></div>
           </div>
         </div>
       </div>
@@ -233,8 +233,8 @@
       <details class="trip-assumptions">
         <summary>Assumptions &amp; fuel source</summary>
         <div class="trip-notes">
-          <p id="trip-range-note">৳750 rental includes 2 batteries (1 initial + 1 backup = 140 km). Extra swaps beyond 140 km are billed at ৳60 per 70 km battery.</p>
-          <p>Up to 140 km across 2 batteries; actual range varies with rider load, speed, and road conditions.</p>
+          <p id="trip-range-note">Bike body rented separately at ৳690/day (no batteries included). Battery charges/swaps are billed at ৳120 per 70 km full charge.</p>
+          <p>Actual range per charge varies with rider load, speed, and road conditions.</p>
           <p><span id="trip-fuel-source-label">Petrol reference: ৳160/L (Dec 2026).</span> <a href="https://www.bssnews.net/others/451775" target="_blank" rel="noopener">Source</a></p>
         </div>
       </details>
@@ -247,6 +247,6 @@
 <footer id="footer"></footer>
 <div id="dialogs"></div>
 <script type="module" src="studio.js?v=5"></script>
-<script type="module" src="comparison.js?v=5"></script>
+<script type="module" src="comparison.js?v=6"></script>
 </body>
 </html>

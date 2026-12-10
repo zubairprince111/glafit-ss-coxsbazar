@@ -3,10 +3,10 @@ import {calculateTripCosts} from './trip-costs.mjs';
 const root = document.querySelector('#compare');
 const controls = root.querySelector('#trip-controls');
 const results = root.querySelector('#trip-results');
-const money = number => `৳${number.toLocaleString('en-BD', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
-const number = value => value.toLocaleString('en-BD', {maximumFractionDigits: 2});
+const money = number => `৳${number.toLocaleString('en-IN', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
+const number = value => value.toLocaleString('en-IN', {maximumFractionDigits: 2});
 let includeRental = true;
-const defaults = {'trip-distance':140,'trip-ev-rental':750,'trip-petrol-rental':1500,'trip-charge-price':60,'trip-range':70,'trip-fuel-price':160,'trip-mileage':40};
+const defaults = {'trip-distance':140,'trip-ev-rental':690,'trip-petrol-rental':1500,'trip-charge-price':120,'trip-range':70,'trip-fuel-price':160,'trip-mileage':40};
 const get = id => Number(root.querySelector(`#${id}`).value);
 const setText = (id, text) => { root.querySelector(`#${id}`).textContent = text; };
 
@@ -31,7 +31,7 @@ function updateComparison() {
     mileage: get('trip-mileage'),
     includeRental,
     wholeCharges,
-    includedBatteries: 2
+    includedBatteries: 0
   });
   root.dataset.winner = values.winner;
   setText('trip-distance-output', `${number(distance)} km`);
@@ -40,26 +40,19 @@ function updateComparison() {
   setText('trip-live-ev', money(values.evTotal));
   setText('trip-live-petrol', money(values.petrolTotal));
   setText('trip-difference', money(values.difference));
-  setText('trip-percent', values.percentage > 0 && values.percentage < 0.1 ? '<0.1%' : `${values.percentage.toLocaleString('en-BD',{maximumFractionDigits:1})}%`);
+  setText('trip-percent', values.percentage > 0 && values.percentage < 0.1 ? '<0.1%' : `${values.percentage.toLocaleString('en-IN',{maximumFractionDigits:1})}%`);
   setText('trip-scope', includeRental ? 'RENTAL + ENERGY' : 'ENERGY ONLY');
   setText('trip-ev-rent-result', money(values.evRent));
   setText('trip-petrol-rent-result', money(values.petrolRent));
-  setText('trip-ev-energy-result', includeRental && values.charges === 0 ? '৳0 (2 incl.)' : money(values.evEnergy));
+  setText('trip-ev-energy-result', money(values.evEnergy));
   setText('trip-petrol-energy-result', money(values.petrolEnergy));
 
-  let evUsageText;
-  if (includeRental) {
-    evUsageText = values.charges === 0
-      ? `2 batteries included (up to ${number(values.includedRange)} km)`
-      : `2 included + ${number(values.charges)} extra ${wholeCharges ? 'swap' + (values.charges === 1 ? '' : 's') : 'charge equiv.'}`;
-  } else {
-    evUsageText = `${number(values.charges)} ${wholeCharges ? 'battery charge' + (values.charges === 1 ? '' : 's') : 'charge equivalents'}`;
-  }
+  const evUsageText = `${number(values.charges)} ${wholeCharges ? 'full charge' + (values.charges === 1 ? '' : 's') : 'charge equiv.'}`;
   setText('trip-ev-usage', evUsageText);
   setText('trip-petrol-usage', `${number(values.litres)} litres of petrol`);
-  setText('trip-summary-distance', includeRental ? `${number(distance)} km · 2 batteries incl.` : `${number(distance)} km of riding`);
+  setText('trip-summary-distance', `${number(distance)} km of riding`);
   const title = values.winner === 'ev'
-    ? (includeRental && values.charges === 0 ? '2 batteries cover your whole trip — zero extra fuel cost.' : 'Less on the ride. More for your day.')
+    ? 'Less on the ride. More for your day.'
     : values.winner === 'petrol'
       ? 'Petrol costs less with these inputs.'
       : 'Different rides. The same estimate.';
@@ -73,8 +66,8 @@ function updateComparison() {
   root.querySelector('#trip-ring-fill').style.strokeDashoffset = String(314.159 * (1 - values.percentage / 100));
   root.querySelector('#trip-ring-fill').style.stroke = values.winner === 'petrol' ? '#737373' : values.winner === 'equal' ? '#999999' : '#0088e8';
   root.querySelector('#trip-range-note').textContent = includeRental
-    ? `৳${number(get('trip-ev-rental'))} rental includes 2 batteries (1 initial + 1 backup = ${number(values.includedRange)} km). Extra swaps beyond ${number(values.includedRange)} km are billed at ${money(get('trip-charge-price'))} per ${number(rangePerBattery)} km battery.`
-    : `Energy-only comparison based on ${number(rangePerBattery)} km per battery charge at ${money(get('trip-charge-price'))}.`;
+    ? `Bike body rented separately at ৳${number(get('trip-ev-rental'))}/day (no batteries included). Battery charges/swaps are billed at ${money(get('trip-charge-price'))} per ${number(rangePerBattery)} km full charge.`
+    : `Energy-only comparison based on ${number(rangePerBattery)} km per full battery charge at ${money(get('trip-charge-price'))}.`;
   const slider = root.querySelector('#trip-distance');
   slider.style.setProperty('--range',`${distance / Number(slider.max) * 100}%`);
   root.querySelectorAll('.trip-rent-field').forEach(field => { field.hidden = !includeRental; });

@@ -8,7 +8,7 @@ export function calculateTripCosts({
   mileage,
   includeRental = true,
   wholeCharges = true,
-  includedBatteries = 2
+  includedBatteries = 0
 }) {
   for (const value of [distance, evRental, petrolRental, chargePrice, petrolPrice, includedBatteries]) {
     if (!Number.isFinite(value) || value < 0) throw new RangeError('Costs, distance, and included batteries must be non-negative numbers.');

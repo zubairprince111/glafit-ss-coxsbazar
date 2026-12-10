@@ -58,10 +58,10 @@ if (featureTabs.length) {
       stat2: '70 km/h', label2: 'Top speed'
     },
     battery: {
-      title: 'Dual LFP Batteries',
-      desc: 'Every ৳750 rental includes 1 initial battery + 1 backup battery — up to 140 km before your first extra swap.',
-      stat1: '140 km', label1: '2 batteries included',
-      stat2: '2–4 hrs', label2: 'Fast / standard charge'
+      title: 'Removable LFP Battery',
+      desc: 'Bike body rented separately — guests swap or charge batteries on demand via the glafit SS app at ৳120 per full charge (up to 70 km).',
+      stat1: '70 km', label1: 'Per full charge',
+      stat2: '৳120', label2: 'Full charge · 2–4 hrs'
     }
   };
   const fVideos = document.querySelectorAll('[data-feature-media]');
@@ -145,26 +145,71 @@ if (appTabs.length) {
 }
 
 if (page === 'hotels') {
-  const currency = value => `৳${Math.round(value).toLocaleString('en-BD')}`;
-  const fleet = document.querySelector('#fleet'), utilisation = document.querySelector('#utilisation'), rate = document.querySelector('#guest-rate'), charging = document.querySelector('#charging-revenue');
+  const currency = value => {
+    const rounded = Math.round(value);
+    const sign = rounded < 0 ? '−' : '';
+    return `${sign}৳${Math.abs(rounded).toLocaleString('en-IN')}`;
+  };
+  const fleet = document.querySelector('#fleet');
+  const utilisation = document.querySelector('#utilisation');
+  const rate = document.querySelector('#guest-rate');
+  const chargesPerDay = document.querySelector('#charges-per-day');
+  const planButtons = document.querySelectorAll('[data-hotel-plan]');
+  const PLANS = {
+    monthly: { base: 490, max: 690, label: 'MONTHLY LEASE · ৳490 BASE (FULL MONTH)' },
+    'per-rent': { base: 690, max: 890, label: 'PAY-PER-RENTAL · ৳690 PER RENTED DAY' }
+  };
+  let activePlan = 'monthly';
+
+  function applyPlan(planKey) {
+    activePlan = planKey;
+    const cfg = PLANS[planKey];
+    rate.min = String(cfg.base);
+    rate.max = String(cfg.max);
+    rate.value = String(cfg.max);
+    document.querySelector('#rate-cap-label').textContent = `৳${cfg.max}`;
+    document.querySelector('#hotel-plan-label').textContent = cfg.label;
+    planButtons.forEach(btn => {
+      const selected = btn.dataset.hotelPlan === planKey;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    calculate();
+  }
+
   function calculate() {
-    const fleetSize = Number(fleet.value), use = Number(utilisation.value), dailyRate = Number(rate.value);
-    const chargeRevenue = Math.max(0, Math.min(1000000, Number(charging.value) || 0));
-    const bikeDays = fleetSize * 30 * use / 100;
-    const rentalMargin = bikeDays * (dailyRate - 490);
-    const chargingShare = chargeRevenue / 2;
+    const cfg = PLANS[activePlan];
+    const fleetSize = Number(fleet.value);
+    const use = Number(utilisation.value);
+    const dailyRate = Number(rate.value);
+    const charges = Number(chargesPerDay.value);
+    const rentedDays = fleetSize * 30 * (use / 100);
+    // Monthly Lease: hotel pays B&K ৳490/bike for full 30 days regardless of idle days
+    // Pay-Per-Rental: hotel pays B&K ৳690 only on days a bike is rented
+    const bkCost = activePlan === 'monthly' ? (fleetSize * 30 * cfg.base) : (rentedDays * cfg.base);
+    const rentalProfit = (rentedDays * dailyRate) - bkCost;
+    // Battery charging share: ৳120 revenue - ৳30 est. electricity = ৳90 net profit per full charge, split 50/50 -> ৳45/charge
+    const chargingShare = rentedDays * charges * 45;
+    const monthlyProfit = rentalProfit + chargingShare;
+    const yearlyProfit = monthlyProfit * 12;
+
     document.querySelector('#fleet-value').textContent = fleetSize;
     document.querySelector('#utilisation-value').textContent = `${use}%`;
     document.querySelector('#guest-rate-value').textContent = currency(dailyRate);
-    document.querySelector('#days-result').textContent = bikeDays.toLocaleString('en-BD', { maximumFractionDigits: 1 });
-    document.querySelector('#rental-result').textContent = currency(rentalMargin);
+    document.querySelector('#charges-per-day-value').textContent = charges;
+    document.querySelector('#days-result').textContent = rentedDays.toLocaleString('en-IN', { maximumFractionDigits: 1 });
+    document.querySelector('#rental-result').textContent = currency(rentalProfit);
     document.querySelector('#charging-result').textContent = currency(chargingShare);
-    document.querySelector('#total-result').textContent = currency(rentalMargin + chargingShare);
-    [fleet, utilisation, rate].forEach(input => input.style.setProperty('--range', `${(input.value - input.min) / (input.max - input.min) * 100}%`));
+    document.querySelector('#total-result').textContent = currency(monthlyProfit);
+    document.querySelector('#yearly-result').textContent = currency(yearlyProfit);
+    [fleet, utilisation, rate, chargesPerDay].forEach(input => {
+      input.style.setProperty('--range', `${(input.value - input.min) / (input.max - input.min) * 100}%`);
+    });
   }
-  [fleet, utilisation, rate, charging].forEach(input => input.addEventListener('input', calculate));
-  charging.addEventListener('change', () => { charging.value = Math.max(0, Math.min(1000000, Number(charging.value) || 0)); calculate(); });
-  calculate();
+
+  planButtons.forEach(btn => btn.addEventListener('click', () => applyPlan(btn.dataset.hotelPlan)));
+  [fleet, utilisation, rate, chargesPerDay].forEach(input => input.addEventListener('input', calculate));
+  applyPlan('monthly');
 }
 
 if ('IntersectionObserver' in window) {
