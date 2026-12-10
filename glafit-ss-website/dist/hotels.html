@@ -7,8 +7,8 @@
   <title>হোটেল পার্টনারশিপ — B&amp;K</title>
   <meta name="description" content="কক্সবাজারে আপনার হোটেলে glafit SS ইলেকট্রিক বাইক যুক্ত করুন B&amp;K পার্টনারশিপের মাধ্যমে। ২০টি বাইকে ৳৪৯০/দিন মাসিক ফ্লিট প্ল্যান ও ৫০% চার্জিং লভ্যাংশে বার্ষিক প্রায় ৳২১ লাখ পর্যন্ত আয় করুন।">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=46">
-  <script src="app.js?v=30" defer></script>
+  <link rel="stylesheet" href="style.css?v=47">
+  <script src="app.js?v=31" defer></script>
 </head>
 <body data-page="hotels">
 <a class="skip" href="#main">মূল অংশে যান</a>
@@ -122,15 +122,21 @@
           <input id="charges-per-day" type="range" min="0" max="3" step="0.5" value="2">
         </div>
         <div class="trip-result-panel" aria-live="polite" aria-atomic="true">
-          <div class="trip-result-top"><span id="hotel-plan-label">মাসিক প্ল্যান · ৳৪৯০/দিন</span><span>৩০ দিনের মাস · ১২ মাস</span></div>
+          <div class="trip-result-top trip-result-top-switch">
+            <span id="hotel-plan-label">মাসিক প্ল্যান · ৳৪৯০/দিন</span>
+            <div class="trip-mode hotel-period-toggle" role="tablist" aria-label="আয়ের সময়কাল">
+              <button type="button" role="tab" data-period="month" aria-selected="false">মাসিক</button>
+              <button type="button" role="tab" data-period="year" class="active" aria-selected="true">বার্ষিক</button>
+            </div>
+          </div>
           <div class="trip-outcome-row">
-            <div><p>আনুমানিক বার্ষিক আয়</p><strong id="yearly-result">৳২০,৮৮,০০০</strong></div>
+            <div><p id="profit-headline-label">আনুমানিক বার্ষিক আয়</p><strong id="yearly-result">৳২০,৮৮,০০০</strong></div>
           </div>
           <div class="trip-cost-breakdown" style="margin-top:24px;border-top:1px solid var(--line);padding-top:20px">
-            <div><span>হোটেলের মাসিক নিট আয়</span><b></b><b id="total-result">৳১,৭৪,০০০</b></div>
-            <div><span>মাসে ভাড়া হওয়া বাইক-দিন</span><b></b><b id="days-result">৬০০</b></div>
-            <div><span>বাইক ভাড়া থেকে মাসিক আয়</span><b></b><b id="rental-result">৳১,২০,০০০</b></div>
-            <div><span>৫০% ব্যাটারি চার্জিং লভ্যাংশ / মাস</span><b></b><b id="charging-result">৳৫৪,০০০</b></div>
+            <div><span id="alt-period-label">হোটেলের মাসিক নিট আয়</span><b></b><b id="total-result">৳১,৭৪,০০০</b></div>
+            <div><span id="days-label">বছরে ভাড়া হওয়া বাইক-দিন</span><b></b><b id="days-result">৭,২০০</b></div>
+            <div><span id="rental-label">বাইক ভাড়া থেকে বার্ষিক আয়</span><b></b><b id="rental-result">৳১৪,৪০,০০০</b></div>
+            <div><span id="charging-label">৫০% চার্জিং লভ্যাংশ (বার্ষিক)</span><b></b><b id="charging-result">৳৬,৪৮,০০০</b></div>
           </div>
         </div>
       </div>

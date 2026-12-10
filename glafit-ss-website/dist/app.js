@@ -164,11 +164,13 @@ if (page === 'hotels') {
   const rate = document.querySelector('#guest-rate');
   const chargesPerDay = document.querySelector('#charges-per-day');
   const altToggle = document.querySelector('#toggle-alt-plan');
+  const periodTabs = document.querySelectorAll('[data-period]');
   const PLANS = {
     monthly: { base: 490, max: 690, label: 'মাসিক প্ল্যান · ৳৪৯০/দিন' },
     'per-rent': { base: 690, max: 890, label: 'পে-পার-রেন্টাল · ৳৬৯০/দিন' }
   };
   let activePlan = 'monthly';
+  let activePeriod = 'year';
   let fleetSize = Number(fleet.value) || 20;
 
   function applyPlan(planKey) {
@@ -203,6 +205,8 @@ if (page === 'hotels') {
     const chargingShare = rentedDays * charges * 45;
     const monthlyProfit = rentalProfit + chargingShare;
     const yearlyProfit = monthlyProfit * 12;
+    const isYear = activePeriod === 'year';
+    const mult = isYear ? 12 : 1;
 
     if (fleetInput && document.activeElement !== fleetInput) {
       fleetInput.value = toBnDigits(fleetSize);
@@ -210,15 +214,32 @@ if (page === 'hotels') {
     document.querySelector('#utilisation-value').textContent = `${toBnDigits(use)}%`;
     document.querySelector('#guest-rate-value').textContent = currency(dailyRate);
     document.querySelector('#charges-per-day-value').textContent = toBnDigits(charges);
-    document.querySelector('#days-result').textContent = toBnDigits(rentedDays.toLocaleString('en-IN', { maximumFractionDigits: 1 }));
-    document.querySelector('#rental-result').textContent = currency(rentalProfit);
-    document.querySelector('#charging-result').textContent = currency(chargingShare);
-    document.querySelector('#total-result').textContent = currency(monthlyProfit);
-    document.querySelector('#yearly-result').textContent = currency(yearlyProfit);
+
+    document.querySelector('#profit-headline-label').textContent = isYear ? 'আনুমানিক বার্ষিক আয়' : 'আনুমানিক মাসিক আয়';
+    document.querySelector('#yearly-result').textContent = currency(isYear ? yearlyProfit : monthlyProfit);
+    document.querySelector('#alt-period-label').textContent = isYear ? 'হোটেলের মাসিক নিট আয়' : 'হোটেলের বার্ষিক নিট আয়';
+    document.querySelector('#total-result').textContent = currency(isYear ? monthlyProfit : yearlyProfit);
+    document.querySelector('#days-label').textContent = isYear ? 'বছরে ভাড়া হওয়া বাইক-দিন' : 'মাসে ভাড়া হওয়া বাইক-দিন';
+    document.querySelector('#days-result').textContent = toBnDigits((rentedDays * mult).toLocaleString('en-IN', { maximumFractionDigits: 1 }));
+    document.querySelector('#rental-label').textContent = isYear ? 'বাইক ভাড়া থেকে বার্ষিক আয়' : 'বাইক ভাড়া থেকে মাসিক আয়';
+    document.querySelector('#rental-result').textContent = currency(rentalProfit * mult);
+    document.querySelector('#charging-label').textContent = isYear ? '৫০% চার্জিং লভ্যাংশ (বার্ষিক)' : '৫০% চার্জিং লভ্যাংশ (মাসিক)';
+    document.querySelector('#charging-result').textContent = currency(chargingShare * mult);
+
     [fleet, utilisation, rate, chargesPerDay].forEach(input => {
       input.style.setProperty('--range', `${(input.value - input.min) / (input.max - input.min) * 100}%`);
     });
   }
+
+  periodTabs.forEach(btn => btn.addEventListener('click', () => {
+    activePeriod = btn.dataset.period;
+    periodTabs.forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    calculate();
+  }));
 
   fleet.addEventListener('input', () => {
     fleetSize = Number(fleet.value);
