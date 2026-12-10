@@ -186,64 +186,47 @@ if (appTabs.length) {
   }));
 }
 
-/* Interactive Marine Drive 5-station Leaflet map & card selector */
-const stationCards = document.querySelectorAll('[data-station-card]');
+/* Interactive Marine Drive 5-station Leaflet map (tap marker for details) */
 const mapEl = document.querySelector('#marine-drive-map');
-if (stationCards.length && mapEl) {
+if (mapEl && typeof L !== 'undefined') {
   const STATIONS = [
     {
       num: '1',
       coords: [21.4126, 91.9845],
       shortName: 'Kolatoli Beach Hub',
-      km: '0 km',
       badge: 'Station 01 · 0 km · Placeholder',
-      title: 'Kolatoli Beach Hub — North Marine Drive',
-      desc: 'Planned flagship partner-hotel swap & charging bay at the start of Marine Drive. Exact GPS pin, bay count, and opening hours will be published here once live.',
-      bays: '6–8 bays'
+      desc: 'North Marine Drive · Swap & fast charge · 6–8 bays (TBD) · ৳120 / full charge'
     },
     {
       num: '2',
       coords: [21.3536, 92.0226],
       shortName: 'Himchari Viewpoint',
-      km: '12 km',
       badge: 'Station 02 · 12 km · Placeholder',
-      title: 'Himchari Viewpoint — Hillside Coastal Stop',
-      desc: 'Planned quick-swap & refreshment stop near Himchari National Park along Marine Drive. Exact site address and partner details are placeholders for now.',
-      bays: '4–6 bays'
+      desc: 'Hillside Coastal Stop · Swap & fast charge · 4–6 bays (TBD) · ৳120 / full charge'
     },
     {
       num: '3',
       coords: [21.2248, 92.0493],
       shortName: 'Inani Coral Beach',
-      km: '28 km',
       badge: 'Station 03 · 28 km · Placeholder',
-      title: 'Inani Coral Beach — Mid Marine Drive',
-      desc: 'Planned resort forecourt battery swap & fast-charging station serving Inani beach guests and coastal riders. Exact location details coming soon.',
-      bays: '6–8 bays'
+      desc: 'Mid Marine Drive · Swap & fast charge · 6–8 bays (TBD) · ৳120 / full charge'
     },
     {
       num: '4',
       coords: [21.0846, 92.1387],
       shortName: 'Patuartek / Shamlapur',
-      km: '52 km',
       badge: 'Station 04 · 52 km · Placeholder',
-      title: 'Patuartek / Shamlapur — South Midway',
-      desc: 'Planned southern corridor top-up station bridging Inani and Teknaf so riders never worry about range on full Marine Drive loops.',
-      bays: '4 bays'
+      desc: 'South Midway · Swap & fast charge · 4 bays (TBD) · ৳120 / full charge'
     },
     {
       num: '5',
       coords: [20.8618, 92.2738],
       shortName: 'Teknaf Marine Drive End',
-      km: '80 km',
       badge: 'Station 05 · 80 km · Placeholder',
-      title: 'Teknaf Marine Drive End — Southern Terminus',
-      desc: 'Planned turnaround swap & fast-charging hub at the southern end of Marine Drive for full 160 km round-trip coastal adventures.',
-      bays: '4–6 bays'
+      desc: 'Southern Terminus · Swap & fast charge · 4–6 bays (TBD) · ৳120 / full charge'
     }
   ];
 
-  // Coastal Marine Drive waypoints for smooth polyline following the Cox's Bazar–Teknaf shoreline
   const MARINE_DRIVE_ROUTE = [
     [21.4126, 91.9845],
     [21.3840, 92.0040],
@@ -256,15 +239,7 @@ if (stationCards.length && mapEl) {
     [20.8618, 92.2738]
   ];
 
-  const spotBadge = document.querySelector('#spot-badge');
-  const spotTitle = document.querySelector('#spot-title');
-  const spotDesc = document.querySelector('#spot-desc');
-  const spotBays = document.querySelector('#spot-bays');
   const fitBtn = document.querySelector('#map-fit-all');
-
-  let leafletMap = null;
-  let markers = [];
-  let routeBounds = null;
 
   function makeIcon(num, isActive) {
     return L.divIcon({
@@ -276,67 +251,47 @@ if (stationCards.length && mapEl) {
     });
   }
 
-  function selectStation(idx, focusMap = true) {
-    const data = STATIONS[idx];
-    if (!data) return;
-    stationCards.forEach(card => {
-      const active = Number(card.dataset.stationCard) === idx;
-      card.classList.toggle('active', active);
-      card.setAttribute('aria-selected', String(active));
-    });
-    if (spotBadge) spotBadge.textContent = data.badge;
-    if (spotTitle) spotTitle.textContent = data.title;
-    if (spotDesc) spotDesc.textContent = data.desc;
-    if (spotBays) spotBays.textContent = data.bays;
+  const leafletMap = L.map(mapEl, {
+    scrollWheelZoom: false,
+    zoomControl: true
+  });
 
-    if (leafletMap && markers.length) {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+  }).addTo(leafletMap);
+
+  const routeLine = L.polyline(MARINE_DRIVE_ROUTE, {
+    color: '#0088e8',
+    weight: 4,
+    opacity: 0.85,
+    dashArray: '8 8'
+  }).addTo(leafletMap);
+
+  const routeBounds = routeLine.getBounds();
+  leafletMap.fitBounds(routeBounds, { padding: [36, 48] });
+
+  const markers = STATIONS.map((s, idx) => {
+    const marker = L.marker(s.coords, { icon: makeIcon(s.num, false), title: s.shortName }).addTo(leafletMap);
+    marker.bindPopup(
+      `<span class="map-popup-kicker">${s.badge}</span><strong class="map-popup-title">${s.shortName}</strong><span class="map-popup-meta">${s.desc}</span>`
+    );
+    marker.on('click', () => {
       markers.forEach((m, i) => m.setIcon(makeIcon(STATIONS[i].num, i === idx)));
-      if (focusMap) {
-        leafletMap.flyTo(data.coords, 12, { duration: 0.7 });
-        markers[idx].openPopup();
-      }
-    }
-  }
-
-  if (typeof L !== 'undefined') {
-    leafletMap = L.map(mapEl, {
-      scrollWheelZoom: false,
-      zoomControl: true
     });
+    return marker;
+  });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19
-    }).addTo(leafletMap);
+  leafletMap.on('popupclose', () => {
+    markers.forEach((m, i) => m.setIcon(makeIcon(STATIONS[i].num, false)));
+  });
 
-    const routeLine = L.polyline(MARINE_DRIVE_ROUTE, {
-      color: '#0088e8',
-      weight: 4,
-      opacity: 0.85,
-      dashArray: '8 8'
-    }).addTo(leafletMap);
-
-    routeBounds = routeLine.getBounds();
-    leafletMap.fitBounds(routeBounds, { padding: [36, 48] });
-
-    markers = STATIONS.map((s, idx) => {
-      const marker = L.marker(s.coords, { icon: makeIcon(s.num, idx === 0), title: s.shortName }).addTo(leafletMap);
-      marker.bindPopup(
-        `<span class="map-popup-kicker">${s.badge}</span><strong class="map-popup-title">${s.shortName}</strong><span class="map-popup-meta">${s.bays} · ৳120 full LFP charge (70 km)</span>`
-      );
-      marker.on('click', () => selectStation(idx, false));
-      return marker;
+  if (fitBtn) {
+    fitBtn.addEventListener('click', () => {
+      leafletMap.closePopup();
+      leafletMap.fitBounds(routeBounds, { padding: [36, 48] });
     });
-
-    if (fitBtn) {
-      fitBtn.addEventListener('click', () => {
-        leafletMap.closePopup();
-        leafletMap.fitBounds(routeBounds, { padding: [36, 48] });
-      });
-    }
   }
-
-  stationCards.forEach(card => card.addEventListener('click', () => selectStation(Number(card.dataset.stationCard), true)));
 }
 
 if (page === 'hotels') {

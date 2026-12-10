@@ -8,9 +8,9 @@
   <meta name="description" content="B&amp;K electric bike rentals in Cox’s Bazar, Bangladesh — featuring the glafit SS with Musashi electric drive, 3D interactive view, trip cost calculator, and hotel partnerships.">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=54">
+  <link rel="stylesheet" href="style.css?v=55">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="app.js?v=38" defer></script>
+  <script src="app.js?v=39" defer></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -157,71 +157,16 @@
     </div>
   </section>
 
-  <!-- 5b. Marine Drive Charging Stations Card (5 Placeholder Stations Covering 80 km) -->
+  <!-- 5b. Marine Drive Charging Stations Map (5 Placeholder Stations) -->
   <section class="stations-section" id="stations" aria-labelledby="stations-title">
     <div class="container">
       <div class="stations-card reveal">
         <div class="stations-head">
-          <div>
-            <span class="app-kicker">Charging Network · Placeholder Map</span>
-            <h2 id="stations-title">5 charging stations across Marine Drive.</h2>
-            <p>Covering the full 80 km coastal stretch from Kolatoli to Teknaf — swap or charge via the glafit SS app every 12–28 km.</p>
-          </div>
-          <div class="stations-meta-pills">
-            <span>5 Stations</span>
-            <span>80 km Route</span>
-            <span>৳120 / Full Charge</span>
-          </div>
+          <h2 id="stations-title">Charging stations</h2>
         </div>
-
         <div class="stations-map-wrap">
           <div id="marine-drive-map" class="marine-leaflet-map" role="region" aria-label="Interactive Leaflet map of 5 charging stations along Cox’s Bazar Marine Drive"></div>
-          <button type="button" id="map-fit-all" class="map-fit-btn">Show all 5 stations</button>
-        </div>
-
-        <div class="stations-list" role="tablist" aria-label="Marine Drive charging stations">
-          <button type="button" class="station-item active" data-station-card="0" role="tab" aria-selected="true">
-            <div class="station-item-top"><span class="station-num">01</span><span class="station-km-tag">0 km</span></div>
-            <h3>Kolatoli Beach Hub</h3>
-            <p class="station-zone">North Marine Drive · Placeholder</p>
-            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
-          </button>
-          <button type="button" class="station-item" data-station-card="1" role="tab" aria-selected="false">
-            <div class="station-item-top"><span class="station-num">02</span><span class="station-km-tag">12 km</span></div>
-            <h3>Himchari Viewpoint</h3>
-            <p class="station-zone">Hillside Coastal Stop · Placeholder</p>
-            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
-          </button>
-          <button type="button" class="station-item" data-station-card="2" role="tab" aria-selected="false">
-            <div class="station-item-top"><span class="station-num">03</span><span class="station-km-tag">28 km</span></div>
-            <h3>Inani Coral Beach</h3>
-            <p class="station-zone">Mid Marine Drive · Placeholder</p>
-            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
-          </button>
-          <button type="button" class="station-item" data-station-card="3" role="tab" aria-selected="false">
-            <div class="station-item-top"><span class="station-num">04</span><span class="station-km-tag">52 km</span></div>
-            <h3>Patuartek / Shamlapur</h3>
-            <p class="station-zone">South Midway · Placeholder</p>
-            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
-          </button>
-          <button type="button" class="station-item" data-station-card="4" role="tab" aria-selected="false">
-            <div class="station-item-top"><span class="station-num">05</span><span class="station-km-tag">80 km</span></div>
-            <h3>Teknaf Marine Drive End</h3>
-            <p class="station-zone">Southern Terminus · Placeholder</p>
-            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
-          </button>
-        </div>
-
-        <div class="station-spotlight" id="station-spotlight" aria-live="polite">
-          <div>
-            <span class="spotlight-badge" id="spot-badge">Station 01 · 0 km · Placeholder</span>
-            <h3 id="spot-title">Kolatoli Beach Hub — North Marine Drive</h3>
-            <p id="spot-desc">Planned flagship partner-hotel swap &amp; charging bay at the start of Marine Drive. Exact GPS pin, bay count, and opening hours will be published here once live.</p>
-          </div>
-          <div class="spotlight-specs">
-            <div><strong id="spot-bays">6–8 bays</strong><span>Est. capacity (placeholder)</span></div>
-            <div><strong>৳120</strong><span>Full LFP charge (70 km)</span></div>
-          </div>
+          <button type="button" id="map-fit-all" class="map-fit-btn">Reset view</button>
         </div>
       </div>
     </div>
