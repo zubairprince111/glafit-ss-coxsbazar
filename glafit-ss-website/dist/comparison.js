@@ -6,7 +6,7 @@ const results = root.querySelector('#trip-results');
 const money = number => `৳${number.toLocaleString('en-IN', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
 const number = value => value.toLocaleString('en-IN', {maximumFractionDigits: 2});
 let includeRental = true;
-const defaults = {'trip-distance':140,'trip-ev-rental':690,'trip-petrol-rental':1500,'trip-charge-price':120,'trip-range':70,'trip-fuel-price':160,'trip-mileage':40};
+const defaults = {'trip-distance':140,'trip-ev-rental':990,'trip-petrol-rental':1500,'trip-charge-price':120,'trip-range':70,'trip-fuel-price':160,'trip-mileage':40};
 const get = id => Number(root.querySelector(`#${id}`).value);
 const setText = (id, text) => { root.querySelector(`#${id}`).textContent = text; };
 
@@ -66,8 +66,14 @@ function updateComparison() {
   root.querySelector('#trip-ring-fill').style.strokeDashoffset = String(314.159 * (1 - values.percentage / 100));
   root.querySelector('#trip-ring-fill').style.stroke = values.winner === 'petrol' ? '#737373' : values.winner === 'equal' ? '#999999' : '#0088e8';
   root.querySelector('#trip-range-note').textContent = includeRental
-    ? `Bike body rented separately at ৳${number(get('trip-ev-rental'))}/day (no batteries included). Battery charges/swaps are billed at ${money(get('trip-charge-price'))} per ${number(rangePerBattery)} km full charge.`
+    ? `Bike rented at ৳${number(get('trip-ev-rental'))} (battery separate). Battery charges/swaps are billed at ${money(get('trip-charge-price'))} per ${number(rangePerBattery)} km full charge.`
     : `Energy-only comparison based on ${number(rangePerBattery)} km per full battery charge at ${money(get('trip-charge-price'))}.`;
+  const evRentVal = get('trip-ev-rental');
+  root.querySelectorAll('[data-ev-rent]').forEach(btn => {
+    const active = Number(btn.dataset.evRent) === evRentVal;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
   const slider = root.querySelector('#trip-distance');
   slider.style.setProperty('--range',`${distance / Number(slider.max) * 100}%`);
   root.querySelectorAll('.trip-rent-field').forEach(field => { field.hidden = !includeRental; });
@@ -83,6 +89,7 @@ root.querySelectorAll('[data-trip-mode]').forEach(button => button.addEventListe
   updateComparison();
 }));
 root.querySelectorAll('[data-trip-distance]').forEach(button => button.addEventListener('click', () => { root.querySelector('#trip-distance').value = button.dataset.tripDistance; updateComparison(); }));
+root.querySelectorAll('[data-ev-rent]').forEach(button => button.addEventListener('click', () => { root.querySelector('#trip-ev-rental').value = button.dataset.evRent; updateComparison(); }));
 root.querySelector('#trip-reset').addEventListener('click', () => {
   Object.entries(defaults).forEach(([id,value]) => { root.querySelector(`#${id}`).value = value; });
   root.querySelector('#trip-billing').value = 'whole';
