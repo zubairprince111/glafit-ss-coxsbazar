@@ -2109,6 +2109,96 @@ model-viewer#ss-model:active { cursor: grabbing; }
   transform: translateY(-2px);
 }
 
+.rent-flow-section {
+  margin-top: 64px;
+}
+.rent-flow-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.rent-flow-kicker {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.rent-flow-head h3 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  color: #0a2647;
+}
+.rent-flow-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.rent-flow-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f8ff 100%);
+  border: 1.5px solid rgba(2, 132, 199, .2);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(10, 38, 71, .08);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.rent-flow-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(2, 132, 199, .45);
+  box-shadow: 0 20px 44px rgba(10, 38, 71, .14);
+}
+.rent-flow-media {
+  width: 100%;
+  background: #e6f3fc;
+  line-height: 0;
+}
+.rent-flow-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rent-flow-caption {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.rent-flow-caption p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #1e3a5f;
+}
+.rent-flow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0284c7;
+  margin-top: auto;
+}
+.rent-flow-link:hover {
+  color: #0a2647;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rent-flow-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0284c7, #0a2647);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, .28);
+  flex-shrink: 0;
+}
 .rent-steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2385,6 +2475,9 @@ body.partner-locked #footer {
   .partner-video-copy h1 { white-space: normal; font-size: clamp(28px, 7.2vw, 52px); }
   .spec-strip { grid-template-columns: repeat(2, 1fr); }
   .app-grid, .app-pop-card, .hotel-earnings-grid, .hotel-modes-grid, .hotel-zero-body, .hotel-trial-grid, .trip-layout, .partner-split-grid, .faq-grid, .rent-steps-grid, .rent-book-fields { grid-template-columns: 1fr; gap: 28px; }
+  .rent-flow-track { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
+  .rent-flow-card { width: 100%; max-width: 560px; }
+  .rent-flow-arrow { transform: rotate(90deg); width: 36px; height: 36px; }
   .rent-routes-strip { grid-template-columns: repeat(2, 1fr); }
   .hotel-zero-main { text-align: center; }
   .hotel-zero-main p { margin-inline: auto; }
