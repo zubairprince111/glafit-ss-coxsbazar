@@ -442,8 +442,9 @@ body[data-page="hotels"] .nav-location span {
   letter-spacing: 0;
 }
 body[data-page="hotels"] .partner-video-copy h1 {
-  letter-spacing: 0;
-  line-height: 1.18;
+  font-family: var(--display);
+  letter-spacing: -.035em;
+  line-height: 1.08;
 }
 body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
 
