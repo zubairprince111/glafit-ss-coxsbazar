@@ -310,7 +310,7 @@ if (page === 'hotels') {
   const periodTabs = document.querySelectorAll('[data-period]');
   const PLANS = {
     monthly: { base: 490, minRent: 690, maxRent: 1500, label: 'মাসিক প্ল্যান · ৳৪৯০/দিন' },
-    'per-rent': { base: 690, minRent: 890, maxRent: 1500, label: 'পে-পার-রেন্টাল · ৳৬৯০/দিন' }
+    'per-rent': { base: 590, minRent: 790, maxRent: 1500, label: 'পে-পার-রেন্টাল · ৳৫৯০/দিন' }
   };
   let activePlan = 'monthly';
   let activePeriod = 'year';
@@ -328,7 +328,7 @@ if (page === 'hotels') {
       const next = planKey === 'monthly' ? 'per-rent' : 'monthly';
       altToggle.dataset.nextPlan = next;
       altToggle.textContent = next === 'per-rent'
-        ? 'ক্যালকুলেটরে ৳৬৯০ পে-পার-রেন্টাল দেখুন →'
+        ? 'ক্যালকুলেটরে ৳৫৯০ পে-পার-রেন্টাল দেখুন →'
         : '← ৳৪৯০ মাসিক ফ্লিট লিজে ফিরে যান';
     }
     calculate();
