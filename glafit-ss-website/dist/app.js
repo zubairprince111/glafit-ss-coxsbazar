@@ -29,7 +29,7 @@ document.querySelector('#footer').innerHTML = `
       </div>
       <div class="footer-rider-track" aria-hidden="true">
         <div class="footer-rider-bob">
-          <img class="footer-rider" src="assets/footer-rider.png?v=1" alt="" width="334" height="352" loading="lazy">
+          <img class="footer-rider" src="assets/footer-rider.png?v=2" alt="" width="532" height="437" loading="lazy">
         </div>
       </div>
     </div>

@@ -1737,9 +1737,9 @@ model-viewer#ss-model:active { cursor: grabbing; }
 
 .footer-rider-track {
   position: absolute;
-  left: -12%;
+  left: -14%;
   bottom: 3.4%;
-  width: 7.4%;
+  width: 9.6%;
   z-index: 5;
   pointer-events: none;
   will-change: transform;
