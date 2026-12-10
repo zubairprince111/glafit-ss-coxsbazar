@@ -4,11 +4,14 @@ const isBn = page === 'hotels';
 const current = name => page === name ? ' aria-current="page"' : '';
 const toBnDigits = val => String(val).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
-document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K home"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="hotels.html"${current('hotels')}>Partnership</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
+document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K home"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="rent.html"${current('rent')}>Rent a Bike</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
 
 const footerCopy = isBn
   ? `<p>© ${toBnDigits(new Date().getFullYear())} B&amp;K</p>`
   : `<p>© ${new Date().getFullYear()} B&amp;K</p>`;
+const footerLinks = isBn
+  ? `<p class="footer-meta-links"><a href="hotels.html" aria-current="page">Partnership</a><button type="button" id="partner-logout" class="footer-logout-btn" hidden>Sign out</button></p>`
+  : `<p class="footer-meta-links"><a href="hotels.html">Partnership</a></p>`;
 
 document.querySelector('#footer').innerHTML = `
   <div class="footer-coxs-scene">
@@ -35,7 +38,7 @@ document.querySelector('#footer').innerHTML = `
     </div>
   </div>
   <div class="footer-bar">
-    <div class="footer-bottom">${footerCopy}</div>
+    <div class="footer-bottom">${footerCopy}${footerLinks}</div>
   </div>`;
 
 /* Smooth animated ocean wave transitions */
@@ -294,7 +297,72 @@ if (mapEl && typeof L !== 'undefined') {
   }
 }
 
+/* Quick WhatsApp booking composer on Rent a Bike page */
+if (page === 'rent') {
+  const bikesSel = document.querySelector('#rent-bikes');
+  const daysSel = document.querySelector('#rent-days');
+  const areaSel = document.querySelector('#rent-area');
+  const waBtn = document.querySelector('#rent-wa-submit');
+  function updateRentWaLink() {
+    if (!waBtn || !bikesSel || !daysSel || !areaSel) return;
+    const bikes = bikesSel.value;
+    const days = daysSel.value;
+    const area = areaSel.value;
+    const bikeWord = bikes === '1' ? 'glafit SS bike' : 'glafit SS bikes';
+    const msg = `Hi B&K, I want to rent ${bikes} ${bikeWord} for ${days} near ${area} in Cox’s Bazar.`;
+    waBtn.href = `https://wa.me/8801877860659?text=${encodeURIComponent(msg)}`;
+  }
+  [bikesSel, daysSel, areaSel].forEach(el => el?.addEventListener('change', updateRentWaLink));
+  updateRentWaLink();
+}
+
 if (page === 'hotels') {
+  /* Hardcoded Username + Password authentication gate for Partnership portal */
+  const PARTNER_USER = 'bkpartner';
+  const PARTNER_PASS = 'bk2026';
+  const AUTH_KEY = 'bk_partner_auth';
+  const authGate = document.querySelector('#partner-auth-gate');
+  const authForm = document.querySelector('#partner-auth-form');
+  const authError = document.querySelector('#partner-auth-error');
+  const logoutBtn = document.querySelector('#partner-logout');
+
+  function setPartnerUnlocked(unlocked) {
+    document.body.classList.toggle('partner-locked', !unlocked);
+    if (authGate) authGate.hidden = unlocked;
+    if (logoutBtn) logoutBtn.hidden = !unlocked;
+    if (unlocked) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    }
+  }
+
+  const alreadyAuthed = sessionStorage.getItem(AUTH_KEY) === '1';
+  setPartnerUnlocked(alreadyAuthed);
+
+  if (authForm) {
+    authForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const userVal = (document.querySelector('#partner-username')?.value || '').trim();
+      const passVal = document.querySelector('#partner-password')?.value || '';
+      if (userVal === PARTNER_USER && passVal === PARTNER_PASS) {
+        sessionStorage.setItem(AUTH_KEY, '1');
+        if (authError) authError.hidden = true;
+        setPartnerUnlocked(true);
+      } else {
+        if (authError) authError.hidden = false;
+        document.querySelector('#partner-password')?.focus();
+      }
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      if (authForm) authForm.reset();
+      setPartnerUnlocked(false);
+    });
+  }
+
   const fromBnDigits = val => String(val).replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
   const currency = value => {
     const rounded = Math.round(value);
@@ -437,6 +505,7 @@ if (page === 'hotels') {
       document.body.classList.remove('dialog-open');
     });
     const onPromoScroll = () => {
+      if (document.body.classList.contains('partner-locked')) return;
       if (promoShown || scrollY < 360) return;
       if (document.querySelector('dialog[open]')) return;
       promoShown = true;
