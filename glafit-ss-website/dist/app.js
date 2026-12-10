@@ -7,8 +7,8 @@ const toBnDigits = val => String(val).replace(/\d/g, d => '০১২৩৪৫৬
 document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K home"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="hotels.html"${current('hotels')}>Partnership</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
 
 const footerCopy = isBn
-  ? `<p>© ${toBnDigits(new Date().getFullYear())} B&amp;K · কক্সবাজার</p>`
-  : `<p>© ${new Date().getFullYear()} B&amp;K · Cox’s Bazar</p>`;
+  ? `<p>© ${toBnDigits(new Date().getFullYear())} B&amp;K</p>`
+  : `<p>© ${new Date().getFullYear()} B&amp;K</p>`;
 
 document.querySelector('#footer').innerHTML = `
   <div class="footer-coxs-scene">
@@ -35,7 +35,7 @@ document.querySelector('#footer').innerHTML = `
     </div>
   </div>
   <div class="footer-bar">
-    <div class="footer-bottom">${footerCopy}<p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div>
+    <div class="footer-bottom">${footerCopy}</div>
   </div>`;
 
 /* Smooth animated ocean wave transitions */

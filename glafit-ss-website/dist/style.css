@@ -120,7 +120,7 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 .brand-logo { height: 28px; width: auto; display: block; }
 .brand-wordmark {
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 27px;
+  font-size: 36px;
   font-weight: 900;
   font-style: normal;
   letter-spacing: -.055em;
@@ -1921,11 +1921,11 @@ model-viewer#ss-model:active { cursor: grabbing; }
   margin: 0 auto;
   padding: 18px var(--gutter);
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   gap: 16px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, .74);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, .78);
 }
 .footer-bottom a { color: rgba(255, 255, 255, .9); transition: color .18s; }
 .footer-bottom a:hover { color: #ffe229; }
@@ -2054,6 +2054,7 @@ model-viewer#ss-model:active { cursor: grabbing; }
   #header { top: 10px; left: 10px; right: 10px; height: 56px; border-radius: 12px; }
   .header-inner { padding: 0 10px 0 14px; gap: 10px; }
   .brand-logo { height: 24px; }
+  .brand-wordmark { font-size: 31px; }
   .nav-right { gap: 10px; }
   .nav-secondary { font-size: 13px; gap: 12px; }
   .nav-location { padding: 6px 10px; font-size: 12px; }
@@ -2134,7 +2135,7 @@ model-viewer#ss-model:active { cursor: grabbing; }
 }
 
 @media (max-width: 440px) {
-  .brand-wordmark { font-size: 22px; }
+  .brand-wordmark { font-size: 28px; }
   .nav-secondary { font-size: 12.5px; gap: 10px; }
   .nav-location span { display: none; }
   .nav-location { padding: 7px; }
