@@ -1969,6 +1969,9 @@ model-viewer#ss-model:active { cursor: grabbing; }
 .rent-hero[data-active-slide="1"] {
   background: linear-gradient(90deg, #faf3e7 0%, #fbf5ea 50%, #f8f0e2 100%);
 }
+.rent-hero[data-active-slide="2"] {
+  background: linear-gradient(90deg, #0062b8 0%, #0062b8 43%, #a5d1f5 46%, #8ec6f5 100%);
+}
 .rent-hero-slides {
   position: relative;
   width: 100%;
@@ -2571,6 +2574,7 @@ body.partner-locked #footer {
   .rent-hero-slides { aspect-ratio: auto; height: clamp(185px, 49vw, 260px); }
   .rent-hero-slide.rent-slide-1 { object-fit: cover; object-position: 47% center; }
   .rent-hero-slide.rent-slide-2 { object-fit: contain; object-position: center center; background: linear-gradient(180deg, #faf3e7 0%, #faf3e7 68%, #bce5f8 100%); }
+  .rent-hero-slide.rent-slide-3 { object-fit: cover; object-position: 48% center; }
   .rent-hero-dots { bottom: 8px; padding: 5px 8px; }
   .partner-video-hero { min-height: clamp(260px, 64vw, 380px); }
   .stage-visual { aspect-ratio: 16 / 10; border-radius: 14px; }
