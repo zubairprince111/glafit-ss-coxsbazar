@@ -309,8 +309,8 @@ if (page === 'hotels') {
   const altToggle = document.querySelector('#toggle-alt-plan');
   const periodTabs = document.querySelectorAll('[data-period]');
   const PLANS = {
-    monthly: { base: 490, max: 690, label: 'মাসিক প্ল্যান · ৳৪৯০/দিন' },
-    'per-rent': { base: 690, max: 890, label: 'পে-পার-রেন্টাল · ৳৬৯০/দিন' }
+    monthly: { base: 490, minRent: 690, maxRent: 1500, label: 'মাসিক প্ল্যান · ৳৪৯০/দিন' },
+    'per-rent': { base: 690, minRent: 890, maxRent: 1500, label: 'পে-পার-রেন্টাল · ৳৬৯০/দিন' }
   };
   let activePlan = 'monthly';
   let activePeriod = 'year';
@@ -319,10 +319,10 @@ if (page === 'hotels') {
   function applyPlan(planKey) {
     activePlan = planKey;
     const cfg = PLANS[planKey];
-    rate.min = String(cfg.base);
-    rate.max = String(cfg.max);
-    rate.value = String(cfg.max);
-    document.querySelector('#rate-cap-label').textContent = `৳${toBnDigits(cfg.max)}`;
+    rate.min = String(cfg.minRent);
+    rate.max = String(cfg.maxRent);
+    rate.value = String(cfg.minRent);
+    document.querySelector('#rate-cap-label').textContent = `৳${toBnDigits(cfg.minRent)}`;
     document.querySelector('#hotel-plan-label').textContent = cfg.label;
     if (altToggle) {
       const next = planKey === 'monthly' ? 'per-rent' : 'monthly';

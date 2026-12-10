@@ -8,7 +8,7 @@
   <meta name="description" content="কক্সবাজারে B&amp;K পার্টনারশিপের মাধ্যমে glafit SS ইলেকট্রিক বাইক নিয়ে ব্যবসা শুরু করুন। ২০টি বাইকে ৳৪৯০/দিন মাসিক ফ্লিট প্ল্যান ও ৫০% চার্জিং লভ্যাংশে বার্ষিক প্রায় ৳২১ লাখ পর্যন্ত আয় করুন।">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=60">
-  <script src="app.js?v=42" defer></script>
+  <script src="app.js?v=43" defer></script>
 </head>
 <body data-page="hotels">
 <a class="skip" href="#main">মূল অংশে যান</a>
@@ -59,9 +59,9 @@
             </svg>
           </div>
           <p class="earning-unit">প্রতি বাইক / মাস</p>
-          <h3>৳৪৯০/বাইক/দিন ফিক্সড মাসিক ফ্লিট · সর্বোচ্চ ভাড়া ৳৬৯০/দিন।</h3>
+          <h3>৳৪৯০/বাইক/দিন ফিক্সড মাসিক ফ্লিট · সর্বনিম্ন ভাড়া ৳৬৯০/দিন।</h3>
           <div class="earning-yellow-pill"><span>২০ বাইকে ৳১,২০,০০০ / মাস</span></div>
-          <p class="earning-desc">পূর্ণ ৩০ দিনের মাসিক বিলিং (শুধু বাইক বডি — সম্পূর্ণ B&amp;K সার্ভিস ও মেইনটেন্যান্স অন্তর্ভুক্ত)। গেস্টদের কাছে সর্বোচ্চ <strong>৳৬৯০/দিন</strong> ভাড়া দিয়ে প্রতি বাইকে আয় করুন <strong>৳৬,০০০/মাস</strong> (৳২০০/দিন · ২০ বাইকে ৳১,২০,০০০/মাস)।</p>
+          <p class="earning-desc">পূর্ণ ৩০ দিনের মাসিক বিলিং (শুধু বাইক বডি — সম্পূর্ণ B&amp;K সার্ভিস ও মেইনটেন্যান্স অন্তর্ভুক্ত)। গেস্টদের কাছে সর্বনিম্ন <strong>৳৬৯০/দিন</strong> (বা তার বেশি) ভাড়া দিয়ে প্রতি বাইকে কমপক্ষে <strong>৳৬,০০০/মাস</strong> আয় করুন (৳২০০/দিন · ২০ বাইকে ৳১,২০,০০০/মাস+)।</p>
         </article>
 
         <article class="earning-card">
@@ -112,7 +112,7 @@
         </article>
         <article class="hotel-mode-item">
           <div class="hotel-card-pill hotel-card-pill-sm"><span>যে কেউ হতে পারেন পার্টনার</span></div>
-          <p>যেকোনো ব্যবসা, ট্যুর অপারেটর কিংবা ব্যক্তিগত উদ্যোগে সহজেই বাইক ভাড়া দিয়ে আয় শুরু করুন (এই সিজনে সর্বোচ্চ ৳৬৯০/দিন গেস্ট ভাড়া সীমার মধ্যে)।</p>
+          <p>যেকোনো ব্যবসা, ট্যুর অপারেটর কিংবা ব্যক্তিগত উদ্যোগে সহজেই বাইক ভাড়া দিয়ে আয় শুরু করুন (এই সিজনে সর্বনিম্ন ৳৬৯০/দিন গেস্ট ভাড়া থেকে শুরু)।</p>
         </article>
       </div>
     </div>
@@ -134,8 +134,8 @@
           <input id="fleet" type="range" min="1" max="40" value="20" aria-label="বাইকের সংখ্যা স্লাইডার">
           <label class="trip-distance-label" for="utilisation"><span>ব্যবহারের হার (ইউটিলাইজেশন)</span><output id="utilisation-value" for="utilisation">১০০%</output></label>
           <input id="utilisation" type="range" min="10" max="100" step="5" value="100">
-          <label class="trip-distance-label" for="guest-rate"><span>দৈনিক গেস্ট ভাড়া (সিজনের সর্বোচ্চ সীমা <span id="rate-cap-label">৳৬৯০</span>)</span><output id="guest-rate-value" for="guest-rate">৳৬৯০</output></label>
-          <input id="guest-rate" type="range" min="490" max="690" step="10" value="690">
+          <label class="trip-distance-label" for="guest-rate"><span>দৈনিক গেস্ট ভাড়া (সর্বনিম্ন <span id="rate-cap-label">৳৬৯০</span>)</span><output id="guest-rate-value" for="guest-rate">৳৬৯০</output></label>
+          <input id="guest-rate" type="range" min="690" max="1500" step="10" value="690">
           <label class="trip-distance-label" for="charges-per-day" style="margin-top:18px"><span>চার্জড ব্যাটারি</span><output id="charges-per-day-value" for="charges-per-day">২</output></label>
           <input id="charges-per-day" type="range" min="0" max="3" step="0.5" value="2">
         </div>
@@ -162,7 +162,7 @@
       <details class="hotel-alt-plan reveal">
         <summary>মাসিক লিজের বদলে শুধু ভাড়া হওয়া দিনের হিসাব চান?</summary>
         <div class="hotel-alt-body">
-          <p>আপনি যদি স্থায়ী মাসিক ফি না দিয়ে শুধু বাইক ভাড়া যাওয়ার দিনগুলোতে B&amp;K-কে পেমেন্ট করতে চান, তবে আমাদের নমনীয় <strong>পে-পার-রেন্টাল অপশন রয়েছে ৳৬৯০/ভাড়া দিন</strong> (শুধু বাইক বডি, সার্ভিস অন্তর্ভুক্ত, সিজনের সর্বোচ্চ গেস্ট ভাড়া <strong>৳৮৯০/দিন</strong>) — সাথে থাকছে একই ৫০% ব্যাটারি চার্জিং লভ্যাংশ।</p>
+          <p>আপনি যদি স্থায়ী মাসিক ফি না দিয়ে শুধু বাইক ভাড়া যাওয়ার দিনগুলোতে B&amp;K-কে পেমেন্ট করতে চান, তবে আমাদের নমনীয় <strong>পে-পার-রেন্টাল অপশন রয়েছে ৳৬৯০/ভাড়া দিন</strong> (শুধু বাইক বডি, সার্ভিস অন্তর্ভুক্ত, সর্বনিম্ন গেস্ট ভাড়া <strong>৳৮৯০/দিন</strong>) — সাথে থাকছে একই ৫০% ব্যাটারি চার্জিং লভ্যাংশ।</p>
           <div class="hotel-alt-actions">
             <button type="button" class="inline-link" id="toggle-alt-plan" data-next-plan="per-rent">ক্যালকুলেটরে ৳৬৯০ পে-পার-রেন্টাল দেখুন →</button>
           </div>
@@ -170,7 +170,7 @@
       </details>
 
       <p class="hotel-terms-note reveal">
-        <strong>সিজনের শর্তাবলি ও আনুমানিক হিসাব:</strong> মূল ফি (৳৪৯০/বাইক/দিন) পূর্ণ ৩০ দিনের মাসের জন্য প্রযোজ্য এবং এতে glafit SS বাইক বডি ও নিয়মিত B&amp;K সার্ভিস ও মেইনটেন্যান্স অন্তর্ভুক্ত; ব্যাটারি এতে অন্তর্ভুক্ত নয় এবং glafit SS অ্যাপের মাধ্যমে আলাদাভাবে বিল হয় (প্রতি ফুল চার্জ ৳১২০, আনুমানিক বিদ্যুৎ খরচ ৳৩০, নিট লাভ ৫০/৫০ ভাগ)। বাইকগুলো শুধুমাত্র গেস্ট ভাড়ার জন্য (বিক্রয়ের জন্য নয়)। এই সিজনে ৳৪৯০ মাসিক লিজে সর্বোচ্চ ৳৬৯০/দিন গেস্ট ভাড়া সীমা প্রযোজ্য। প্রদর্শিত অঙ্কগুলো আনুমানিক হিসাব।
+        <strong>সিজনের শর্তাবলি ও আনুমানিক হিসাব:</strong> মূল ফি (৳৪৯০/বাইক/দিন) পূর্ণ ৩০ দিনের মাসের জন্য প্রযোজ্য এবং এতে glafit SS বাইক বডি ও নিয়মিত B&amp;K সার্ভিস ও মেইনটেন্যান্স অন্তর্ভুক্ত; ব্যাটারি এতে অন্তর্ভুক্ত নয় এবং glafit SS অ্যাপের মাধ্যমে আলাদাভাবে বিল হয় (প্রতি ফুল চার্জ ৳১২০, আনুমানিক বিদ্যুৎ খরচ ৳৩০, নিট লাভ ৫০/৫০ ভাগ)। বাইকগুলো শুধুমাত্র গেস্ট ভাড়ার জন্য (বিক্রয়ের জন্য নয়)। এই সিজনে ৳৪৯০ মাসিক লিজে সর্বনিম্ন ৳৬৯০/দিন গেস্ট ভাড়া প্রযোজ্য। প্রদর্শিত অঙ্কগুলো আনুমানিক হিসাব।
       </p>
     </div>
   </section>
