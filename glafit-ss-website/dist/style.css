@@ -944,6 +944,29 @@ model-viewer#ss-model:active { cursor: grabbing; }
 .trip-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
 .trip-distance-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 500; }
 .trip-distance-label output { font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+.trip-qty-row { align-items: center; gap: 12px; }
+.trip-qty-row label { cursor: pointer; }
+.trip-qty-input {
+  width: 96px;
+  padding: 4px 12px;
+  border: 1.5px solid #d4d0c6;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--hotel-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: right;
+  letter-spacing: 0;
+  transition: border-color .18s, box-shadow .18s;
+}
+.trip-qty-input:hover { border-color: #9ba1a8; }
+.trip-qty-input:focus {
+  outline: 0;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0, 136, 232, .16);
+}
 .trip-input-panel input[type=range] {
   appearance: none; -webkit-appearance: none;
   background: linear-gradient(to right, var(--blue) 0%, var(--blue) var(--range, 20%), #d6d6d6 var(--range, 20%), #d6d6d6 100%);

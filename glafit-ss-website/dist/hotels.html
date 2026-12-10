@@ -7,8 +7,8 @@
   <title>হোটেল পার্টনারশিপ — B&amp;K</title>
   <meta name="description" content="কক্সবাজারে আপনার হোটেলে glafit SS ইলেকট্রিক বাইক যুক্ত করুন B&amp;K পার্টনারশিপের মাধ্যমে। ২০টি বাইকে ৳৪৯০/দিন মাসিক ফ্লিট প্ল্যান ও ৫০% চার্জিং লভ্যাংশে বার্ষিক প্রায় ৳২১ লাখ পর্যন্ত আয় করুন।">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=43">
-  <script src="app.js?v=28" defer></script>
+  <link rel="stylesheet" href="style.css?v=44">
+  <script src="app.js?v=29" defer></script>
 </head>
 <body data-page="hotels">
 <a class="skip" href="#main">মূল অংশে যান</a>
@@ -112,8 +112,8 @@
       </div>
       <div class="trip-layout reveal">
         <div class="trip-input-panel">
-          <label class="trip-distance-label" for="fleet"><span>হোটেলে বাইকের সংখ্যা</span><output id="fleet-value" for="fleet">২০</output></label>
-          <input id="fleet" type="range" min="1" max="40" value="20">
+          <div class="trip-distance-label trip-qty-row"><label for="fleet-input">হোটেলে বাইকের সংখ্যা</label><input id="fleet-input" class="trip-qty-input" type="text" inputmode="numeric" value="২০" aria-label="হোটেলে বাইকের সংখ্যা" maxlength="4"></div>
+          <input id="fleet" type="range" min="1" max="40" value="20" aria-label="হোটেলে বাইকের সংখ্যা স্লাইডার">
           <label class="trip-distance-label" for="utilisation"><span>ব্যবহারের হার (ইউটিলাইজেশন)</span><output id="utilisation-value" for="utilisation">১০০%</output></label>
           <input id="utilisation" type="range" min="10" max="100" step="5" value="100">
           <label class="trip-distance-label" for="guest-rate"><span>দৈনিক গেস্ট ভাড়া (সিজনের সর্বোচ্চ সীমা <span id="rate-cap-label">৳৬৯০</span>)</span><output id="guest-rate-value" for="guest-rate">৳৬৯০</output></label>

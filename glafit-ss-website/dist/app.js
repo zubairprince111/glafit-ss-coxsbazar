@@ -154,12 +154,14 @@ if (appTabs.length) {
 }
 
 if (page === 'hotels') {
+  const fromBnDigits = val => String(val).replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
   const currency = value => {
     const rounded = Math.round(value);
     const sign = rounded < 0 ? '−' : '';
     return `${sign}৳${toBnDigits(Math.abs(rounded).toLocaleString('en-IN'))}`;
   };
   const fleet = document.querySelector('#fleet');
+  const fleetInput = document.querySelector('#fleet-input');
   const utilisation = document.querySelector('#utilisation');
   const rate = document.querySelector('#guest-rate');
   const chargesPerDay = document.querySelector('#charges-per-day');
@@ -169,6 +171,7 @@ if (page === 'hotels') {
     'per-rent': { base: 690, max: 890, label: 'পে-পার-রেন্টাল · ৳৬৯০/দিন' }
   };
   let activePlan = 'monthly';
+  let fleetSize = Number(fleet.value) || 20;
 
   function applyPlan(planKey) {
     activePlan = planKey;
@@ -190,7 +193,6 @@ if (page === 'hotels') {
 
   function calculate() {
     const cfg = PLANS[activePlan];
-    const fleetSize = Number(fleet.value);
     const use = Number(utilisation.value);
     const dailyRate = Number(rate.value);
     const charges = Number(chargesPerDay.value);
@@ -204,7 +206,9 @@ if (page === 'hotels') {
     const monthlyProfit = rentalProfit + chargingShare;
     const yearlyProfit = monthlyProfit * 12;
 
-    document.querySelector('#fleet-value').textContent = toBnDigits(fleetSize);
+    if (fleetInput && document.activeElement !== fleetInput) {
+      fleetInput.value = toBnDigits(fleetSize);
+    }
     document.querySelector('#utilisation-value').textContent = `${toBnDigits(use)}%`;
     document.querySelector('#guest-rate-value').textContent = currency(dailyRate);
     document.querySelector('#charges-per-day-value').textContent = toBnDigits(charges);
@@ -218,8 +222,39 @@ if (page === 'hotels') {
     });
   }
 
+  fleet.addEventListener('input', () => {
+    fleetSize = Number(fleet.value);
+    if (fleetInput) fleetInput.value = toBnDigits(fleetSize);
+    calculate();
+  });
+
+  if (fleetInput) {
+    fleetInput.addEventListener('focus', () => fleetInput.select());
+    fleetInput.addEventListener('input', () => {
+      const cleaned = fromBnDigits(fleetInput.value).replace(/\D/g, '');
+      if (!cleaned) return;
+      const parsed = Math.min(999, Math.max(1, parseInt(cleaned, 10)));
+      fleetSize = parsed;
+      fleet.value = String(Math.min(Number(fleet.max), parsed));
+      calculate();
+    });
+    fleetInput.addEventListener('blur', () => {
+      const cleaned = fromBnDigits(fleetInput.value).replace(/\D/g, '');
+      fleetSize = cleaned ? Math.min(999, Math.max(1, parseInt(cleaned, 10))) : 1;
+      fleet.value = String(Math.min(Number(fleet.max), fleetSize));
+      fleetInput.value = toBnDigits(fleetSize);
+      calculate();
+    });
+    fleetInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fleetInput.blur();
+      }
+    });
+  }
+
   if (altToggle) altToggle.addEventListener('click', () => applyPlan(altToggle.dataset.nextPlan));
-  [fleet, utilisation, rate, chargesPerDay].forEach(input => input.addEventListener('input', calculate));
+  [utilisation, rate, chargesPerDay].forEach(input => input.addEventListener('input', calculate));
   applyPlan('monthly');
 }
 
