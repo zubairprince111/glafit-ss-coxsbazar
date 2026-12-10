@@ -435,11 +435,12 @@ body[data-page="hotels"] h2,
 body[data-page="hotels"] h3,
 body[data-page="hotels"] .trip-outcome-row strong,
 body[data-page="hotels"] .trip-distance-label output,
-body[data-page="hotels"] .trip-cost-breakdown b,
-body[data-page="hotels"] .nav-secondary a,
-body[data-page="hotels"] .nav-location span {
+body[data-page="hotels"] .trip-cost-breakdown b {
   font-family: var(--hotel-display);
   letter-spacing: 0;
+}
+body[data-page="hotels"] #header {
+  font-family: var(--body);
 }
 body[data-page="hotels"] .partner-video-copy h1 {
   font-family: var(--display);
