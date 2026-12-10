@@ -2111,26 +2111,41 @@ model-viewer#ss-model:active { cursor: grabbing; }
 
 .rent-pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(34px, 3.4vw, 44px) clamp(18px, 2.2vw, 28px);
-  margin-top: clamp(44px, 4.4vw, 56px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
 }
 .rent-price-card {
-  padding: clamp(36px, 3.2vw, 46px) clamp(18px, 2vw, 28px) clamp(22px, 2vw, 28px);
+  padding: 28px 14px 18px;
+  border-radius: 18px;
+}
+.rent-price-pill {
+  top: -16px;
+  padding: 5px 14px 6px;
+  border-radius: 11px;
+}
+.rent-price-pill span {
+  font-size: clamp(13.5px, 1.18vw, 16.5px);
 }
 .rent-price-wrap {
-  padding: 6px clamp(32px, 3.4vw, 52px);
+  padding: 4px 24px;
+}
+.rent-price-card .earning-spark.spark-left {
+  left: -2px;
+  width: 20px;
+}
+.rent-price-card .earning-spark.spark-right {
+  right: -4px;
+  width: 24px;
 }
 .rent-price-num {
-  font-size: clamp(66px, 6.8vw, 108px);
-  -webkit-text-stroke: 12px #063878;
+  font-size: clamp(42px, 3.8vw, 60px);
+  -webkit-text-stroke: 8px #063878;
+  filter: drop-shadow(0 5px 0 #02214b) drop-shadow(0 10px 14px rgba(3, 28, 66, .22));
 }
 .rent-price-num::before {
-  -webkit-text-stroke: 12px #032556;
-}
-.rent-price-label {
-  margin-top: 14px;
-  font-size: clamp(18px, 1.7vw, 24px);
+  -webkit-text-stroke: 8px #032556;
+  transform: translate(0, 3px);
 }
 .rent-flow-section {
   margin-top: 64px;
@@ -2498,9 +2513,15 @@ body.partner-locked #footer {
   .partner-video-copy h1 { white-space: normal; font-size: clamp(28px, 7.2vw, 52px); }
   .spec-strip { grid-template-columns: repeat(2, 1fr); }
   .app-grid, .app-pop-card, .hotel-earnings-grid, .hotel-modes-grid, .hotel-zero-body, .hotel-trial-grid, .trip-layout, .partner-split-grid, .faq-grid, .rent-steps-grid, .rent-book-fields { grid-template-columns: 1fr; gap: 28px; }
-  .rent-pricing-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
-  .rent-price-num { font-size: clamp(58px, 16vw, 84px); -webkit-text-stroke: 9px #063878; }
-  .rent-price-num::before { -webkit-text-stroke: 9px #032556; }
+  .rent-pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; margin-top: 32px; }
+  .rent-price-card { padding: 24px 8px 14px; border-radius: 16px; }
+  .rent-price-pill { top: -14px; padding: 4px 10px 5px; }
+  .rent-price-pill span { font-size: 12.5px; white-space: nowrap; }
+  .rent-price-wrap { padding: 2px 18px; }
+  .rent-price-card .earning-spark.spark-left { width: 16px; }
+  .rent-price-card .earning-spark.spark-right { width: 19px; }
+  .rent-price-num { font-size: clamp(38px, 10.5vw, 52px); -webkit-text-stroke: 6px #063878; }
+  .rent-price-num::before { -webkit-text-stroke: 6px #032556; }
   .rent-flow-track { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
   .rent-flow-card { width: 100%; max-width: 560px; }
   .rent-flow-arrow { transform: rotate(90deg); width: 36px; height: 36px; }
