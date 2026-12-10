@@ -7,8 +7,8 @@
   <title>B&amp;K — glafit SS in Cox’s Bazar</title>
   <meta name="description" content="B&amp;K electric bike rentals in Cox’s Bazar, Bangladesh — featuring the glafit SS with Musashi electric drive, 3D interactive view, trip cost calculator, and hotel partnerships.">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=52">
-  <script src="app.js?v=35" defer></script>
+  <link rel="stylesheet" href="style.css?v=53">
+  <script src="app.js?v=36" defer></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -155,6 +155,152 @@
     </div>
   </section>
 
+  <!-- 5b. Marine Drive Charging Stations Card (5 Placeholder Stations Covering 80 km) -->
+  <section class="stations-section" id="stations" aria-labelledby="stations-title">
+    <div class="container">
+      <div class="stations-card reveal">
+        <div class="stations-head">
+          <div>
+            <span class="app-kicker">Charging Network · Placeholder Map</span>
+            <h2 id="stations-title">5 charging stations across Marine Drive.</h2>
+            <p>Covering the full 80 km coastal stretch from Kolatoli to Teknaf — swap or charge via the glafit SS app every 12–28 km.</p>
+          </div>
+          <div class="stations-meta-pills">
+            <span>5 Stations</span>
+            <span>80 km Route</span>
+            <span>৳120 / Full Charge</span>
+          </div>
+        </div>
+
+        <div class="stations-map-wrap">
+          <svg class="marine-map-svg" viewBox="0 0 1120 260" role="img" aria-label="Stylised map of 5 charging stations along Cox’s Bazar Marine Drive from Kolatoli to Teknaf">
+            <defs>
+              <linearGradient id="md-sea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b3a6e"/>
+                <stop offset="100%" stop-color="#072244"/>
+              </linearGradient>
+              <linearGradient id="md-sand" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f3dfc0"/>
+                <stop offset="100%" stop-color="#ecd1a9"/>
+              </linearGradient>
+              <linearGradient id="md-hills" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#174c47"/>
+                <stop offset="100%" stop-color="#0f3432"/>
+              </linearGradient>
+              <linearGradient id="md-route" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#0088e8"/>
+                <stop offset="100%" stop-color="#f2c22e"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Bay of Bengal (bottom half) -->
+            <rect x="0" y="0" width="1120" height="260" fill="url(#md-sea)"/>
+            <!-- Coastal Hills (top strip) -->
+            <path d="M0 0 H1120 V112 C980 96 860 124 720 108 C580 92 430 128 280 108 C150 92 70 116 0 106 Z" fill="url(#md-hills)"/>
+            <path d="M0 0 H1120 V82 C960 66 840 94 690 78 C540 62 390 96 240 78 C120 64 55 86 0 76 Z" fill="#1e5e56" opacity=".55"/>
+            <!-- Golden Beach Coastline -->
+            <path d="M0 106 C70 116 150 92 280 108 C430 128 580 92 720 108 C860 124 980 96 1120 112 V166 C980 152 860 176 720 162 C580 148 430 178 280 162 C150 148 70 168 0 160 Z" fill="url(#md-sand)"/>
+            <!-- Subtle Ocean Foam & Shimmer -->
+            <path d="M0 163 C70 171 150 151 280 165 C430 181 580 151 720 165 C860 179 980 155 1120 169" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="10 8"/>
+            <path d="M120 206 Q240 196 360 206 T600 206 T840 206 T1040 206" fill="none" stroke="rgba(56,189,248,.22)" stroke-width="2"/>
+            <path d="M60 232 Q200 222 340 232 T620 232 T900 232" fill="none" stroke="rgba(56,189,248,.16)" stroke-width="2"/>
+
+            <!-- Marine Drive Road Base + Glowing Electric Route -->
+            <path d="M90 132 C180 122 230 128 310 136 C430 148 530 122 650 130 C790 140 900 128 1030 136" fill="none" stroke="#1b2430" stroke-width="11" stroke-linecap="round"/>
+            <path d="M90 132 C180 122 230 128 310 136 C430 148 530 122 650 130 C790 140 900 128 1030 136" fill="none" stroke="url(#md-route)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="12 8"/>
+
+            <!-- Geographic Labels -->
+            <text x="36" y="42" fill="rgba(255,255,255,.58)" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8">HIMCHARI HILLS</text>
+            <text x="900" y="232" fill="rgba(186,230,253,.62)" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="2">BAY OF BENGAL</text>
+
+            <!-- 5 Interactive Station Pins along Marine Drive -->
+            <g class="map-pin active" data-station-pin="0" tabindex="0" role="button" aria-label="Station 1: Kolatoli Beach Hub (0 km)">
+              <circle class="pin-pulse" cx="96" cy="132" r="20"/>
+              <circle class="pin-dot" cx="96" cy="132" r="10"/>
+              <text class="pin-num" x="96" y="136" text-anchor="middle">1</text>
+              <text class="pin-label" x="96" y="102" text-anchor="middle">Kolatoli</text>
+              <text class="pin-km" x="96" y="186" text-anchor="middle">0 km</text>
+            </g>
+            <g class="map-pin" data-station-pin="1" tabindex="0" role="button" aria-label="Station 2: Himchari Viewpoint (12 km)">
+              <circle class="pin-pulse" cx="305" cy="136" r="20"/>
+              <circle class="pin-dot" cx="305" cy="136" r="10"/>
+              <text class="pin-num" x="305" y="140" text-anchor="middle">2</text>
+              <text class="pin-label" x="305" y="104" text-anchor="middle">Himchari</text>
+              <text class="pin-km" x="305" y="190" text-anchor="middle">12 km</text>
+            </g>
+            <g class="map-pin" data-station-pin="2" tabindex="0" role="button" aria-label="Station 3: Inani Beach Station (28 km)">
+              <circle class="pin-pulse" cx="545" cy="130" r="20"/>
+              <circle class="pin-dot" cx="545" cy="130" r="10"/>
+              <text class="pin-num" x="545" y="134" text-anchor="middle">3</text>
+              <text class="pin-label" x="545" y="98" text-anchor="middle">Inani Beach</text>
+              <text class="pin-km" x="545" y="184" text-anchor="middle">28 km</text>
+            </g>
+            <g class="map-pin" data-station-pin="3" tabindex="0" role="button" aria-label="Station 4: Patuartek &amp; Shamlapur (52 km)">
+              <circle class="pin-pulse" cx="790" cy="135" r="20"/>
+              <circle class="pin-dot" cx="790" cy="135" r="10"/>
+              <text class="pin-num" x="790" y="139" text-anchor="middle">4</text>
+              <text class="pin-label" x="790" y="103" text-anchor="middle">Patuartek</text>
+              <text class="pin-km" x="790" y="189" text-anchor="middle">52 km</text>
+            </g>
+            <g class="map-pin" data-station-pin="4" tabindex="0" role="button" aria-label="Station 5: Teknaf Marine Drive End (80 km)">
+              <circle class="pin-pulse" cx="1024" cy="136" r="20"/>
+              <circle class="pin-dot" cx="1024" cy="136" r="10"/>
+              <text class="pin-num" x="1024" y="140" text-anchor="middle">5</text>
+              <text class="pin-label" x="1024" y="104" text-anchor="middle">Teknaf End</text>
+              <text class="pin-km" x="1024" y="190" text-anchor="middle">80 km</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="stations-list" role="tablist" aria-label="Marine Drive charging stations">
+          <button type="button" class="station-item active" data-station-card="0" role="tab" aria-selected="true">
+            <div class="station-item-top"><span class="station-num">01</span><span class="station-km-tag">0 km</span></div>
+            <h3>Kolatoli Beach Hub</h3>
+            <p class="station-zone">North Marine Drive · Placeholder</p>
+            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
+          </button>
+          <button type="button" class="station-item" data-station-card="1" role="tab" aria-selected="false">
+            <div class="station-item-top"><span class="station-num">02</span><span class="station-km-tag">12 km</span></div>
+            <h3>Himchari Viewpoint</h3>
+            <p class="station-zone">Hillside Coastal Stop · Placeholder</p>
+            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
+          </button>
+          <button type="button" class="station-item" data-station-card="2" role="tab" aria-selected="false">
+            <div class="station-item-top"><span class="station-num">03</span><span class="station-km-tag">28 km</span></div>
+            <h3>Inani Coral Beach</h3>
+            <p class="station-zone">Mid Marine Drive · Placeholder</p>
+            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
+          </button>
+          <button type="button" class="station-item" data-station-card="3" role="tab" aria-selected="false">
+            <div class="station-item-top"><span class="station-num">04</span><span class="station-km-tag">52 km</span></div>
+            <h3>Patuartek / Shamlapur</h3>
+            <p class="station-zone">South Midway · Placeholder</p>
+            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
+          </button>
+          <button type="button" class="station-item" data-station-card="4" role="tab" aria-selected="false">
+            <div class="station-item-top"><span class="station-num">05</span><span class="station-km-tag">80 km</span></div>
+            <h3>Teknaf Marine Drive End</h3>
+            <p class="station-zone">Southern Terminus · Placeholder</p>
+            <span class="station-status">Swap &amp; Fast Charge · TBD</span>
+          </button>
+        </div>
+
+        <div class="station-spotlight" id="station-spotlight" aria-live="polite">
+          <div>
+            <span class="spotlight-badge" id="spot-badge">Station 01 · 0 km · Placeholder</span>
+            <h3 id="spot-title">Kolatoli Beach Hub — North Marine Drive</h3>
+            <p id="spot-desc">Planned flagship partner-hotel swap &amp; charging bay at the start of Marine Drive. Exact GPS pin, bay count, and opening hours will be published here once live.</p>
+          </div>
+          <div class="spotlight-specs">
+            <div><strong id="spot-bays">6–8 bays</strong><span>Est. capacity (placeholder)</span></div>
+            <div><strong>৳120</strong><span>Full LFP charge (70 km)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="tide-divider tide-white-to-sand" data-tide aria-hidden="true"></div>
 
   <!-- 6. Crisp Warm-Sand Swiss Cost Calculator -->
@@ -242,7 +388,7 @@
     </div>
   </section>
 
-  <div class="tide-divider tide-sand-to-dark" data-tide aria-hidden="true"></div>
+  <div class="tide-divider tide-sand-to-dark tide-to-footer" data-tide aria-hidden="true"></div>
 </main>
 <footer id="footer"></footer>
 <div id="dialogs"></div>

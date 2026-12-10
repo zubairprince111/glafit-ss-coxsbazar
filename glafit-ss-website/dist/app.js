@@ -186,6 +186,76 @@ if (appTabs.length) {
   }));
 }
 
+/* Interactive Marine Drive 5-station placeholder map & selector */
+const stationCards = document.querySelectorAll('[data-station-card]');
+const stationPins = document.querySelectorAll('[data-station-pin]');
+if (stationCards.length && stationPins.length) {
+  const STATIONS = [
+    {
+      badge: 'Station 01 · 0 km · Placeholder',
+      title: 'Kolatoli Beach Hub — North Marine Drive',
+      desc: 'Planned flagship partner-hotel swap & charging bay at the start of Marine Drive. Exact GPS pin, bay count, and opening hours will be published here once live.',
+      bays: '6–8 bays'
+    },
+    {
+      badge: 'Station 02 · 12 km · Placeholder',
+      title: 'Himchari Viewpoint — Hillside Coastal Stop',
+      desc: 'Planned quick-swap & refreshment stop near Himchari National Park along Marine Drive. Exact site address and partner details are placeholders for now.',
+      bays: '4–6 bays'
+    },
+    {
+      badge: 'Station 03 · 28 km · Placeholder',
+      title: 'Inani Coral Beach — Mid Marine Drive',
+      desc: 'Planned resort forecourt battery swap & fast-charging station serving Inani beach guests and coastal riders. Exact location details coming soon.',
+      bays: '6–8 bays'
+    },
+    {
+      badge: 'Station 04 · 52 km · Placeholder',
+      title: 'Patuartek / Shamlapur — South Midway',
+      desc: 'Planned southern corridor top-up station bridging Inani and Teknaf so riders never worry about range on full Marine Drive loops.',
+      bays: '4 bays'
+    },
+    {
+      badge: 'Station 05 · 80 km · Placeholder',
+      title: 'Teknaf Marine Drive End — Southern Terminus',
+      desc: 'Planned turnaround swap & fast-charging hub at the southern end of Marine Drive for full 160 km round-trip coastal adventures.',
+      bays: '4–6 bays'
+    }
+  ];
+  const spotBadge = document.querySelector('#spot-badge');
+  const spotTitle = document.querySelector('#spot-title');
+  const spotDesc = document.querySelector('#spot-desc');
+  const spotBays = document.querySelector('#spot-bays');
+
+  function selectStation(idx) {
+    const data = STATIONS[idx];
+    if (!data) return;
+    stationCards.forEach(card => {
+      const active = Number(card.dataset.stationCard) === idx;
+      card.classList.toggle('active', active);
+      card.setAttribute('aria-selected', String(active));
+    });
+    stationPins.forEach(pin => {
+      pin.classList.toggle('active', Number(pin.dataset.stationPin) === idx);
+    });
+    if (spotBadge) spotBadge.textContent = data.badge;
+    if (spotTitle) spotTitle.textContent = data.title;
+    if (spotDesc) spotDesc.textContent = data.desc;
+    if (spotBays) spotBays.textContent = data.bays;
+  }
+
+  stationCards.forEach(card => card.addEventListener('click', () => selectStation(Number(card.dataset.stationCard))));
+  stationPins.forEach(pin => {
+    pin.addEventListener('click', () => selectStation(Number(pin.dataset.stationPin)));
+    pin.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectStation(Number(pin.dataset.stationPin));
+      }
+    });
+  });
+}
+
 if (page === 'hotels') {
   const fromBnDigits = val => String(val).replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
   const currency = value => {
