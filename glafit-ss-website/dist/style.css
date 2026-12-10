@@ -1372,23 +1372,43 @@ model-viewer#ss-model:active { cursor: grabbing; }
   overflow: hidden;
 }
 .footer-coxs-scene {
+  --footer-h: clamp(320px, 42vw, 660px);
   position: relative;
   width: 100%;
-  min-height: clamp(360px, 42vw, 560px);
-  background:
-    linear-gradient(180deg, #0C203B 0%, rgba(12, 32, 59, 0) 20%),
-    url('assets/footer-coxsbazar-bg.jpg?v=1') center bottom / cover no-repeat #0C203B;
+  height: var(--footer-h);
+  background: #0C203B;
   overflow: hidden;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+}
+.footer-scene-canvas {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: max(100%, calc(var(--footer-h) * 1.7778));
+  aspect-ratio: 1344 / 756;
+  pointer-events: none;
+}
+.footer-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  z-index: 0;
+}
+.footer-sky-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0C203B 0%, rgba(12, 32, 59, 0) 26%);
+  z-index: 1;
 }
 .footer-sun-glow {
   position: absolute;
-  left: 22%;
-  bottom: 24%;
-  width: clamp(180px, 24vw, 340px);
-  height: clamp(180px, 24vw, 340px);
+  left: 21%;
+  bottom: 23%;
+  width: 22%;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 224, 138, .36) 0%, rgba(244, 148, 77, .14) 44%, rgba(244, 148, 77, 0) 72%);
   pointer-events: none;
@@ -1412,15 +1432,15 @@ model-viewer#ss-model:active { cursor: grabbing; }
   will-change: transform;
 }
 .footer-bird.bird-1 {
-  top: 22%;
+  bottom: 50%;
   animation: birdFlyA 26s linear infinite;
 }
 .footer-bird.bird-2 {
-  top: 30%;
+  bottom: 44%;
   animation: birdFlyB 31s linear -11s infinite;
 }
 .footer-bird.bird-3 {
-  top: 17%;
+  bottom: 56%;
   animation: birdFlyA 22s linear -18s infinite;
 }
 @keyframes birdFlyA {
@@ -1445,8 +1465,8 @@ model-viewer#ss-model:active { cursor: grabbing; }
   position: absolute;
   left: -6%;
   right: -6%;
-  bottom: 13%;
-  height: clamp(38px, 6vw, 76px);
+  bottom: 16%;
+  height: 11%;
   pointer-events: none;
   z-index: 2;
   will-change: transform;
@@ -1460,15 +1480,16 @@ model-viewer#ss-model:active { cursor: grabbing; }
 
 .footer-sampan-track {
   position: absolute;
-  left: -18%;
-  bottom: 24.5%;
+  left: -14%;
+  bottom: 20.5%;
+  width: 8.6%;
   z-index: 3;
   pointer-events: none;
   will-change: transform;
   animation: sampanSail 34s linear -8s infinite;
 }
 .footer-sampan {
-  width: clamp(68px, 8.4vw, 120px);
+  width: 100%;
   height: auto;
   display: block;
   filter: drop-shadow(0 5px 8px rgba(7, 22, 46, .34));
@@ -1477,17 +1498,18 @@ model-viewer#ss-model:active { cursor: grabbing; }
 }
 @keyframes sampanSail {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(132vw, 0, 0); }
+  100% { transform: translate3d(128vw, 0, 0); }
 }
 @keyframes sampanBob {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
-  50% { transform: translate3d(0, -5px, 0) rotate(2.2deg); }
+  50% { transform: translate3d(0, -4px, 0) rotate(2.2deg); }
 }
 
 .footer-rider-track {
   position: absolute;
-  left: -14%;
-  bottom: 3.5%;
+  left: -12%;
+  bottom: 3.4%;
+  width: 7.4%;
   z-index: 5;
   pointer-events: none;
   will-change: transform;
@@ -1510,7 +1532,7 @@ model-viewer#ss-model:active { cursor: grabbing; }
   z-index: -1;
 }
 .footer-rider {
-  width: clamp(74px, 8.8vw, 126px);
+  width: 100%;
   height: auto;
   display: block;
   filter: drop-shadow(0 4px 8px rgba(8, 16, 26, .28));
