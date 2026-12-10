@@ -509,35 +509,35 @@ if (page === 'hotels') {
   if (altToggle) altToggle.addEventListener('click', () => applyPlan(altToggle.dataset.nextPlan));
   [utilisation, rate, chargesPerDay].forEach(input => input.addEventListener('input', calculate));
   applyPlan('monthly');
+}
 
-  /* Scroll-triggered Partnership promo poster popup (fires once after scrolling past 360px) */
-  const promoDialog = document.querySelector('#promo-popup-dialog');
-  if (promoDialog) {
-    let promoShown = false;
-    const closeBtn = promoDialog.querySelector('.promo-popup-close');
-    if (closeBtn) closeBtn.addEventListener('click', () => promoDialog.close());
-    promoDialog.addEventListener('click', event => {
-      if (event.target === promoDialog) {
-        const rect = promoDialog.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-          promoDialog.close();
-        }
+/* Scroll-triggered promo poster popup (fires once after scrolling past 360px) */
+const promoDialog = document.querySelector('#promo-popup-dialog');
+if (promoDialog) {
+  let promoShown = false;
+  const closeBtn = promoDialog.querySelector('.promo-popup-close');
+  if (closeBtn) closeBtn.addEventListener('click', () => promoDialog.close());
+  promoDialog.addEventListener('click', event => {
+    if (event.target === promoDialog) {
+      const rect = promoDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+        promoDialog.close();
       }
-    });
-    promoDialog.addEventListener('close', () => {
-      document.body.classList.remove('dialog-open');
-    });
-    const onPromoScroll = () => {
-      if (document.body.classList.contains('partner-locked')) return;
-      if (promoShown || scrollY < 360) return;
-      if (document.querySelector('dialog[open]')) return;
-      promoShown = true;
-      removeEventListener('scroll', onPromoScroll);
-      promoDialog.showModal();
-      document.body.classList.add('dialog-open');
-    };
-    addEventListener('scroll', onPromoScroll, { passive: true });
-  }
+    }
+  });
+  promoDialog.addEventListener('close', () => {
+    document.body.classList.remove('dialog-open');
+  });
+  const onPromoScroll = () => {
+    if (document.body.classList.contains('partner-locked')) return;
+    if (promoShown || scrollY < 360) return;
+    if (document.querySelector('dialog[open]')) return;
+    promoShown = true;
+    removeEventListener('scroll', onPromoScroll);
+    promoDialog.showModal();
+    document.body.classList.add('dialog-open');
+  };
+  addEventListener('scroll', onPromoScroll, { passive: true });
 }
 
 if ('IntersectionObserver' in window) {
