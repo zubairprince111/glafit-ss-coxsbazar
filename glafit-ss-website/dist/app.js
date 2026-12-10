@@ -156,8 +156,8 @@ if (page === 'hotels') {
   const chargesPerDay = document.querySelector('#charges-per-day');
   const altToggle = document.querySelector('#toggle-alt-plan');
   const PLANS = {
-    monthly: { base: 490, max: 690, label: 'MONTHLY LEASE · ৳490 BASE (FULL MONTH)' },
-    'per-rent': { base: 690, max: 890, label: 'PAY-PER-RENTAL · ৳690 PER RENTED DAY' }
+    monthly: { base: 490, max: 690, label: 'Monthly plan · ৳490/day' },
+    'per-rent': { base: 690, max: 890, label: 'Pay-per-rental · ৳690/day' }
   };
   let activePlan = 'monthly';
 
