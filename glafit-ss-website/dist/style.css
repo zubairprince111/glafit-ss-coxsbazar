@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:ital,wght@1,800;1,900&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
   --black: #0a0b0d;
@@ -105,10 +105,9 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   font-size: 27px;
   font-weight: 900;
-  font-style: italic;
-  letter-spacing: -.06em;
+  font-style: normal;
+  letter-spacing: -.055em;
   line-height: 1;
-  padding-right: 4px;
   background: linear-gradient(145deg, #8b1325 0%, #5c0814 55%, #7a1020 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -119,7 +118,7 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 }
 .brand-wordmark .brand-amp {
   font-weight: 900;
-  font-style: italic;
+  font-style: normal;
   margin: 0 -1px;
   color: inherit;
   -webkit-text-fill-color: inherit;
@@ -830,10 +829,9 @@ model-viewer#ss-model:active { cursor: grabbing; }
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(92px, 17vw, 230px);
   font-weight: 900;
-  font-style: italic;
-  letter-spacing: -.065em;
+  font-style: normal;
+  letter-spacing: -.06em;
   line-height: .9;
-  padding-right: .08em;
   background: linear-gradient(145deg, #a8192e 0%, #6b0c1b 55%, #8f1426 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -845,7 +843,7 @@ model-viewer#ss-model:active { cursor: grabbing; }
 }
 .footer-wordmark-xl .brand-amp {
   font-weight: 900;
-  font-style: italic;
+  font-style: normal;
   margin: 0 -.01em;
   color: inherit;
   -webkit-text-fill-color: inherit;
