@@ -4,14 +4,12 @@ const isBn = page === 'hotels';
 const current = name => page === name ? ' aria-current="page"' : '';
 const toBnDigits = val => String(val).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
-document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K home"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="rent.html"${current('rent')}>Rent a Bike</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
+document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K হোম"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="সাইট নেভিগেশন"><a href="index.html#discover"${current('home')}>glafit SS</a><a href="rent.html"${current('rent')}>বাইক ভাড়া নিন</a></nav><span class="nav-location" aria-label="কক্সবাজার, বাংলাদেশ"><span>কক্সবাজার</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
 
-const footerCopy = isBn
-  ? `<p>© ${toBnDigits(new Date().getFullYear())} B&amp;K</p>`
-  : `<p>© ${new Date().getFullYear()} B&amp;K</p>`;
-const footerLinks = isBn
-  ? `<p class="footer-meta-links"><a href="hotels.html" aria-current="page">Partnership</a><button type="button" id="partner-logout" class="footer-logout-btn" hidden>Sign out</button></p>`
-  : `<p class="footer-meta-links"><a href="hotels.html">Partnership</a></p>`;
+const footerCopy = `<p>© ${toBnDigits(new Date().getFullYear())} B&amp;K</p>`;
+const footerLinks = page === 'hotels'
+  ? `<p class="footer-meta-links"><a href="hotels.html" aria-current="page">পার্টনারশিপ</a><button type="button" id="partner-logout" class="footer-logout-btn" hidden>সাইন আউট</button></p>`
+  : `<p class="footer-meta-links"><a href="hotels.html">পার্টনারশিপ</a></p>`;
 
 document.querySelector('#footer').innerHTML = `
   <div class="footer-coxs-scene">
@@ -47,14 +45,12 @@ document.querySelectorAll('[data-tide]').forEach(node => {
 });
 
 const specs = [
-  ['Powertrain'],['Motor','Musashi E-Axial motor'],['Nominal / peak output','2.0 kW / 4.2 kW'],['Maximum speed','70 km/h standard SS, 80 km/h EX version'],['Catalogue range','60 km per charge'],['Battery chemistry','LFP'],['Battery rating','51.2 V / 40 Ah / 2 kWh stated'],['Charging time','4 hours normal / 2 hours fast'],
-  ['Chassis & equipment'],['Frame','Heavy-duty steel exoskeleton'],['Front brake','220 mm ventilated disc, dual-piston caliper'],['Rear brake','130 mm drum brake'],['Tyres','14-inch tubeless, 90/90 R14'],['Headlamp','12 V LED projector with DRL'],['Display','Digital LED display'],
-  ['Dimensions'],['Overall size','2000 × 740 × 1250 mm'],['Wheelbase','1360 mm'],['Ground clearance','160 mm'],['Seat height','815 mm'],['Kerb weight','106 kg'],['Maximum payload','200 kg']
+  ['পাওয়ারট্রেন'],['মোটর','Musashi E-Axial মোটর'],['নমিনাল / পিক পাওয়ার','২.০ কি.ওয়াট / ৪.২ কি.ওয়াট'],['সর্বোচ্চ গতি','৭০ কিমি/ঘণ্টা (স্ট্যান্ডার্ড SS), ৮০ কিমি/ঘণ্টা (EX)'],['ক্যাটালগ রেঞ্জ','প্রতি চার্জে ৬০–৭০ কিমি'],['ব্যাটারি','LFP লিথিয়াম আয়রন ফসফেট'],['ব্যাটারি রেটিং','৫১.২ ভোল্ট / ৪০ Ah / ২ kWh'],['চার্জিং সময়','সাধারণ ৪ ঘণ্টা / ফাস্ট ২ ঘণ্টা'],
+  ['চ্যাসিস ও ব্রেক'],['ফ্রেম','হেভি-ডিউটি স্টিল এক্সোস্কেলেটন'],['সামনের ব্রেক','২২০ মিমি ভেন্টিলেটেড ডিস্ক'],['পেছনের ব্রেক','১৩০ মিমি ড্রাম ব্রেক'],['টায়ার','১৪-ইঞ্চি টিউবলেস, ৯০/৯০ R14'],['হেডল্যাম্প','১২V LED প্রজেক্টর ও DRL'],['ডিসপ্লে','ডিজিটাল LED ডিসপ্লে'],
+  ['মাপ ও ওজন'],['আকার','২০০০ × ৭৪০ × ১২৫০ মিমি'],['হুইলবেস','১৩৬০ মিমি'],['গ্রাউন্ড ক্লিয়ারেন্স','১৬০ মিমি'],['সিটের উচ্চতা','৮১৫ মিমি'],['ওজন','১০৬ কেজি'],['সর্বোচ্চ বহনক্ষমতা','২০০ কেজি']
 ];
-const enquiryDialogHtml = isBn
-  ? `<dialog id="enquiry-dialog" class="modal" aria-labelledby="enquiry-title"><div class="modal-inner"><button class="close-modal" aria-label="ফর্ম বন্ধ করুন">×</button><h2 id="enquiry-title">B&amp;K-এর সাথে পার্টনারশিপ করুন</h2><p class="enquiry-intro">কক্সবাজারে আপনার পার্টনারশিপের কয়েকটি তথ্য দিন, আমরা B&amp;K-এর জন্য একটি ইমেইল ড্রাফট তৈরি করে দেব।</p><form class="enquiry-form" id="enquiry-form"><label class="form-field">আপনার নাম<input name="name" autocomplete="name" required maxlength="100" placeholder="পূর্ণ নাম"></label><label class="form-field">ইমেইল<input name="email" autocomplete="email" type="email" required maxlength="150" placeholder="you@example.com"></label><label class="form-field">প্রতিষ্ঠান বা ব্যবসার নাম (ঐচ্ছিক)<input name="hotel" autocomplete="organization" maxlength="150" placeholder="ব্যবসা বা প্রতিষ্ঠানের নাম"></label><label class="form-field">ফোন নম্বর (ঐচ্ছিক)<input name="phone" autocomplete="tel" type="tel" maxlength="40" placeholder="+880"></label><label class="form-field full">অতিরিক্ত তথ্য<textarea name="message" rows="3" maxlength="1500" placeholder="বাইকের সংখ্যা, রেন্টাল প্ল্যান বা চার্জিং স্টেশন…"></textarea></label><button class="btn btn-dark" type="submit">ইমেইল পাঠান</button><p id="enquiry-status" class="enquiry-status" role="status"></p></form></div></dialog>`
-  : `<dialog id="enquiry-dialog" class="modal" aria-labelledby="enquiry-title"><div class="modal-inner"><button class="close-modal" aria-label="Close partnership enquiry">×</button><h2 id="enquiry-title">Partner with B&amp;K</h2><p class="enquiry-intro">Share a few details about your Cox’s Bazar property and we’ll draft an email to B&amp;K.</p><form class="enquiry-form" id="enquiry-form"><label class="form-field">Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label class="form-field">Work email<input name="email" autocomplete="email" type="email" required maxlength="150" placeholder="you@yourhotel.com"></label><label class="form-field">Hotel or property<input name="hotel" autocomplete="organization" required maxlength="150" placeholder="Property name"></label><label class="form-field">Phone (optional)<input name="phone" autocomplete="tel" type="tel" maxlength="40" placeholder="+880"></label><label class="form-field full">Notes<textarea name="message" rows="3" maxlength="1500" placeholder="Room packages, lobby rentals, or charging station…"></textarea></label><button class="btn btn-dark" type="submit">Create email enquiry</button><p id="enquiry-status" class="enquiry-status" role="status"></p></form></div></dialog>`;
-document.querySelector('#dialogs').innerHTML = `<dialog id="specs-dialog" class="modal" aria-labelledby="specs-title"><div class="modal-inner"><button class="close-modal" aria-label="Close specifications">×</button><h2 id="specs-title">Specifications</h2><table class="spec-grid"><caption class="sr-only">glafit SS specifications</caption><tbody>${specs.map(row => row.length === 1 ? `<tr class="spec-category"><th colspan="2">${row[0]}</th></tr>` : `<tr><th scope="row">${row[0]}</th><td>${row[1]}</td></tr>`).join('')}</tbody></table><p class="fine-print">Source: glafit SS catalogue. Actual range depends on rider load, speed, and road conditions.</p><a class="inline-link" href="assets/glafit-ss-catalogue.pdf" target="_blank" rel="noopener">Download catalogue PDF →</a></div></dialog>${enquiryDialogHtml}`;
+const enquiryDialogHtml = `<dialog id="enquiry-dialog" class="modal" aria-labelledby="enquiry-title"><div class="modal-inner"><button class="close-modal" aria-label="ফর্ম বন্ধ করুন">×</button><h2 id="enquiry-title">B&amp;K-এর সাথে পার্টনারশিপ করুন</h2><p class="enquiry-intro">কক্সবাজারে আপনার পার্টনারশিপের কয়েকটি তথ্য দিন, আমরা B&amp;K-এর জন্য একটি ইমেইল ড্রাফট তৈরি করে দেব।</p><form class="enquiry-form" id="enquiry-form"><label class="form-field">আপনার নাম<input name="name" autocomplete="name" required maxlength="100" placeholder="পূর্ণ নাম"></label><label class="form-field">ইমেইল<input name="email" autocomplete="email" type="email" required maxlength="150" placeholder="you@example.com"></label><label class="form-field">প্রতিষ্ঠান বা ব্যবসার নাম (ঐচ্ছিক)<input name="hotel" autocomplete="organization" maxlength="150" placeholder="ব্যবসা বা প্রতিষ্ঠানের নাম"></label><label class="form-field">ফোন নম্বর (ঐচ্ছিক)<input name="phone" autocomplete="tel" type="tel" maxlength="40" placeholder="+880"></label><label class="form-field full">অতিরিক্ত তথ্য<textarea name="message" rows="3" maxlength="1500" placeholder="বাইকের সংখ্যা, রেন্টাল প্ল্যান বা চার্জিং স্টেশন…"></textarea></label><button class="btn btn-dark" type="submit">ইমেইল পাঠান</button><p id="enquiry-status" class="enquiry-status" role="status"></p></form></div></dialog>`;
+document.querySelector('#dialogs').innerHTML = `<dialog id="specs-dialog" class="modal" aria-labelledby="specs-title"><div class="modal-inner"><button class="close-modal" aria-label="স্পেসিফিকেশন বন্ধ করুন">×</button><h2 id="specs-title">সম্পূর্ণ স্পেসিফিকেশন</h2><table class="spec-grid"><caption class="sr-only">glafit SS স্পেসিফিকেশন</caption><tbody>${specs.map(row => row.length === 1 ? `<tr class="spec-category"><th colspan="2">${row[0]}</th></tr>` : `<tr><th scope="row">${row[0]}</th><td>${row[1]}</td></tr>`).join('')}</tbody></table><p class="fine-print">সূত্র: glafit SS ক্যাটালগ। রাইডারের ওজন, গতি ও রাস্তার অবস্থার ওপর প্রকৃত রেঞ্জ নির্ভর করে।</p><a class="inline-link" href="assets/glafit-ss-catalogue.pdf" target="_blank" rel="noopener">ক্যাটালগ PDF ডাউনলোড করুন →</a></div></dialog>${enquiryDialogHtml}`;
 
 const header = document.querySelector('#header');
 let ticking = false;
@@ -97,16 +93,16 @@ const featureTabs = document.querySelectorAll('[data-feature-tab]');
 if (featureTabs.length) {
   const features = {
     motor: {
-      title: 'Musashi E-Axial Motor',
-      desc: 'Whisper-quiet Japanese electric drive built directly into the rear hub.',
-      stat1: '4.2 kW', label1: 'Peak power',
-      stat2: '70 km/h', label2: 'Top speed'
+      title: 'Musashi E-Axial মোটর',
+      desc: 'পেছনের চাকার হাবে সরাসরি যুক্ত নিঃশব্দ জাপানি ইলেকট্রিক ড্রাইভ।',
+      stat1: '৪.২ কি.ওয়াট', label1: 'সর্বোচ্চ পাওয়ার',
+      stat2: '৭০ কিমি/ঘণ্টা', label2: 'সর্বোচ্চ গতি'
     },
     battery: {
-      title: 'Removable LFP Battery',
-      desc: 'Bike body rented separately — guests swap or charge batteries on demand via the glafit SS app at ৳120 per full charge (up to 70 km).',
-      stat1: '70 km', label1: 'Per full charge',
-      stat2: '৳120', label2: 'Full charge · 2–4 hrs'
+      title: 'খোলার যোগ্য LFP ব্যাটারি',
+      desc: 'বাইক বডি আলাদাভাবে ভাড়া হয় — গেস্টরা glafit SS অ্যাপের মাধ্যমে প্রতি ব্যাটারি ৳১২০-এ (৭০ কিমি রেঞ্জ, ২টি ব্যাটারি ৳২৪০ / ১৪০ কিমি) সহজেই ব্যাটারি সোয়াপ বা চার্জ করতে পারেন।',
+      stat1: '৭০ কিমি', label1: 'প্রতি ফুল চার্জে',
+      stat2: '৳১২০', label2: 'ফুল চার্জ · ২–৪ ঘণ্টা'
     }
   };
   const fVideos = document.querySelectorAll('[data-feature-media]');
@@ -194,39 +190,39 @@ const mapEl = document.querySelector('#marine-drive-map');
 if (mapEl && typeof L !== 'undefined') {
   const STATIONS = [
     {
-      num: '1',
+      num: '১',
       coords: [21.4126, 91.9845],
-      shortName: 'Kolatoli Beach Hub',
-      badge: 'Station 01 · 0 km · Placeholder',
-      desc: 'North Marine Drive · Swap & fast charge · 6–8 bays (TBD) · ৳120 / full charge'
+      shortName: 'কলাতলী বিচ হাব',
+      badge: 'স্টেশন ০১ · ০ কিমি · প্লেসহোল্ডার',
+      desc: 'উত্তর মেরিন ড্রাইভ · সোয়াপ ও ফাস্ট চার্জ · ৬–৮ বে (সম্ভাব্য) · প্রতি ব্যাটারি ৳১২০'
     },
     {
-      num: '2',
+      num: '২',
       coords: [21.3536, 92.0226],
-      shortName: 'Himchari Viewpoint',
-      badge: 'Station 02 · 12 km · Placeholder',
-      desc: 'Hillside Coastal Stop · Swap & fast charge · 4–6 bays (TBD) · ৳120 / full charge'
+      shortName: 'হিমছড়ি ভিউপয়েন্ট',
+      badge: 'স্টেশন ০২ · ১২ কিমি · প্লেসহোল্ডার',
+      desc: 'পাহাড়ি উপকূলীয় স্টপ · সোয়াপ ও ফাস্ট চার্জ · ৪–৬ বে (সম্ভাব্য) · প্রতি ব্যাটারি ৳১২০'
     },
     {
-      num: '3',
+      num: '৩',
       coords: [21.2248, 92.0493],
-      shortName: 'Inani Coral Beach',
-      badge: 'Station 03 · 28 km · Placeholder',
-      desc: 'Mid Marine Drive · Swap & fast charge · 6–8 bays (TBD) · ৳120 / full charge'
+      shortName: 'ইনানী কোরাল বিচ',
+      badge: 'স্টেশন ০৩ · ২৮ কিমি · প্লেসহোল্ডার',
+      desc: 'মধ্য মেরিন ড্রাইভ · সোয়াপ ও ফাস্ট চার্জ · ৬–৮ বে (সম্ভাব্য) · প্রতি ব্যাটারি ৳১২০'
     },
     {
-      num: '4',
+      num: '৪',
       coords: [21.0846, 92.1387],
-      shortName: 'Patuartek / Shamlapur',
-      badge: 'Station 04 · 52 km · Placeholder',
-      desc: 'South Midway · Swap & fast charge · 4 bays (TBD) · ৳120 / full charge'
+      shortName: 'পাটুয়ারটেক / শামলাপুর',
+      badge: 'স্টেশন ০৪ · ৫২ কিমি · প্লেসহোল্ডার',
+      desc: 'দক্ষিণ মিডওয়ে · সোয়াপ ও ফাস্ট চার্জ · ৪ বে (সম্ভাব্য) · প্রতি ব্যাটারি ৳১২০'
     },
     {
-      num: '5',
+      num: '৫',
       coords: [20.8618, 92.2738],
-      shortName: 'Teknaf Marine Drive End',
-      badge: 'Station 05 · 80 km · Placeholder',
-      desc: 'Southern Terminus · Swap & fast charge · 4–6 bays (TBD) · ৳120 / full charge'
+      shortName: 'টেকনাফ মেরিন ড্রাইভ শেষ প্রান্ত',
+      badge: 'স্টেশন ০৫ · ৮০ কিমি · প্লেসহোল্ডার',
+      desc: 'দক্ষিণ প্রান্ত · সোয়াপ ও ফাস্ট চার্জ · ৪–৬ বে (সম্ভাব্য) · প্রতি ব্যাটারি ৳১২০'
     }
   ];
 
@@ -308,8 +304,7 @@ if (page === 'rent') {
     const bikes = bikesSel.value;
     const days = daysSel.value;
     const area = areaSel.value;
-    const bikeWord = bikes === '1' ? 'glafit SS bike' : 'glafit SS bikes';
-    const msg = `Hi B&K, I want to rent ${bikes} ${bikeWord} for ${days} near ${area} in Cox’s Bazar.`;
+    const msg = `হ্যালো B&K, আমি কক্সবাজারে ${area} এলাকা থেকে ${days}-এর জন্য ${bikes} (glafit SS) ভাড়া নিতে চাই।`;
     waBtn.href = `https://wa.me/8801877860659?text=${encodeURIComponent(msg)}`;
   }
   [bikesSel, daysSel, areaSel].forEach(el => el?.addEventListener('change', updateRentWaLink));
