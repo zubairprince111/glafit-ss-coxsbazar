@@ -510,6 +510,18 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
   height: auto;
 }
 
+.earning-figure-art {
+  position: relative;
+  z-index: 2;
+  display: block;
+  height: clamp(114px, 11.8vw, 164px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(10, 42, 92, .20));
+  user-select: none;
+}
+
 .earning-figure {
   position: relative;
   display: inline-block;
@@ -1195,6 +1207,7 @@ model-viewer#ss-model:active { cursor: grabbing; }
   .app-grid, .app-pop-card, .hotel-earnings-grid, .hotel-modes-grid, .trip-layout, .partner-split-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
   .hotel-earnings-grid, .hotel-modes-grid { gap: 46px; }
   .hotel-card-pill span { white-space: normal; text-align: center; }
+  .earning-figure-art { height: clamp(92px, 24vw, 134px); }
   .earning-figure { -webkit-text-stroke: 9px #063878; }
   .earning-figure::before { -webkit-text-stroke: 9px #032556; }
   .feature-switcher { min-height: 480px; padding: 84px 0 96px; }
