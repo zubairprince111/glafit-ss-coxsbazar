@@ -154,7 +154,7 @@ if (page === 'hotels') {
   const utilisation = document.querySelector('#utilisation');
   const rate = document.querySelector('#guest-rate');
   const chargesPerDay = document.querySelector('#charges-per-day');
-  const planButtons = document.querySelectorAll('[data-hotel-plan]');
+  const altToggle = document.querySelector('#toggle-alt-plan');
   const PLANS = {
     monthly: { base: 490, max: 690, label: 'MONTHLY LEASE · ৳490 BASE (FULL MONTH)' },
     'per-rent': { base: 690, max: 890, label: 'PAY-PER-RENTAL · ৳690 PER RENTED DAY' }
@@ -169,11 +169,13 @@ if (page === 'hotels') {
     rate.value = String(cfg.max);
     document.querySelector('#rate-cap-label').textContent = `৳${cfg.max}`;
     document.querySelector('#hotel-plan-label').textContent = cfg.label;
-    planButtons.forEach(btn => {
-      const selected = btn.dataset.hotelPlan === planKey;
-      btn.classList.toggle('active', selected);
-      btn.setAttribute('aria-pressed', String(selected));
-    });
+    if (altToggle) {
+      const next = planKey === 'monthly' ? 'per-rent' : 'monthly';
+      altToggle.dataset.nextPlan = next;
+      altToggle.textContent = next === 'per-rent'
+        ? 'Preview ৳690 pay-per-rental in calculator →'
+        : '← Switch back to ৳490 Monthly Fleet Lease';
+    }
     calculate();
   }
 
@@ -207,7 +209,7 @@ if (page === 'hotels') {
     });
   }
 
-  planButtons.forEach(btn => btn.addEventListener('click', () => applyPlan(btn.dataset.hotelPlan)));
+  if (altToggle) altToggle.addEventListener('click', () => applyPlan(altToggle.dataset.nextPlan));
   [fleet, utilisation, rate, chargesPerDay].forEach(input => input.addEventListener('input', calculate));
   applyPlan('monthly');
 }

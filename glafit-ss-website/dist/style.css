@@ -319,13 +319,47 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 .highlight-sub strong { color: var(--white); font-weight: 600; }
 
 .hotel-terms-note {
-  margin-top: 28px;
+  margin-top: 20px;
   font-size: 12.5px;
   line-height: 1.65;
   color: var(--muted);
   max-width: 920px;
 }
 .hotel-terms-note strong { color: var(--ink); font-weight: 600; }
+
+.hotel-alt-plan {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  max-width: 920px;
+}
+.hotel-alt-plan summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color .18s;
+}
+.hotel-alt-plan summary::-webkit-details-marker { display: none; }
+.hotel-alt-plan summary::after { content: '+'; font-size: 16px; color: var(--blue); }
+.hotel-alt-plan[open] summary::after { content: '−'; }
+.hotel-alt-plan summary:hover { color: var(--ink); }
+.hotel-alt-body {
+  margin-top: 12px;
+  padding: 18px 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hotel-alt-body strong { color: var(--ink); }
+.hotel-alt-actions { margin-top: 12px; }
+.earning-card-primary { border-color: rgba(0, 136, 232, .35); }
 
 .hotel-earnings-grid {
   display: grid;

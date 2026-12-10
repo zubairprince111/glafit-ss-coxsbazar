@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Hotel partnerships — B&amp;K</title>
-  <meta name="description" content="Partner with B&amp;K to offer glafit SS electric bikes at your Cox’s Bazar hotel. Earn up to ৳21 Lakh/year with 20 bikes from bike rentals plus a 50% battery charging profit share.">
+  <meta name="description" content="Partner with B&amp;K to offer glafit SS electric bikes at your Cox’s Bazar hotel. Earn up to ৳21 Lakh/year with 20 bikes on our ৳490/day monthly fleet plan plus 50% battery charging profit share.">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=31">
-  <script src="app.js?v=25" defer></script>
+  <link rel="stylesheet" href="style.css?v=32">
+  <script src="app.js?v=26" defer></script>
 </head>
 <body data-page="hotels">
 <a class="skip" href="#main">Skip to content</a>
@@ -39,28 +39,28 @@
       </div>
 
       <div class="hotel-earnings-grid reveal">
-        <div class="earning-card">
-          <span class="earning-tag">MONTHLY FLEET LEASE · B2B RECOMMENDED</span>
+        <div class="earning-card earning-card-primary">
+          <span class="earning-tag">MONTHLY FLEET LEASE · B2B PLAN</span>
           <strong class="earning-figure">৳490<span>/bike/day</span></strong>
-          <h3>Fixed monthly fleet · max ৳690 guest rent.</h3>
-          <p>Billed monthly for the full 30-day month (bike body only, B&amp;K handles service &amp; maintenance). Earn up to <strong>৳200/bike/day</strong> (৳6,000/mo) on rentals plus <strong>50%</strong> of battery charging profit.</p>
+          <h3>Fixed monthly fleet · earn up to ৳200/bike/day.</h3>
+          <p>Billed monthly for the full 30-day month (bike body only — full B&amp;K service &amp; maintenance included). Rent to guests up to <strong>৳690/day</strong> and keep <strong>৳6,000/month per bike</strong> (৳1,20,000/mo for 20 bikes).</p>
         </div>
         <div class="earning-card">
-          <span class="earning-tag">PAY-PER-RENTAL · FLEXIBLE B2B</span>
-          <strong class="earning-figure">৳690<span>/rented day</span></strong>
-          <h3>Pay only when rented · max ৳890 guest rent.</h3>
-          <p>No fixed monthly commitment — pay B&amp;K only on days a bike goes out on rent (bike body only, service included). Earn up to <strong>৳200/bike/day</strong> plus <strong>50%</strong> of battery charging profit.</p>
+          <span class="earning-tag">BATTERY CHARGING &amp; SWAPS</span>
+          <strong class="earning-figure">50<span>%</span></strong>
+          <h3>Keep 50% of all battery charging profit.</h3>
+          <p>Batteries are billed separately via the glafit SS app. At 2 full charges/bike/day (৳240 revenue − ৳60 est. electricity = ৳180 net), your hotel earns <strong>৳90/bike/day</strong> — <strong>৳54,000/month</strong> across 20 bikes.</p>
         </div>
       </div>
 
       <div class="hotel-modes-grid reveal">
         <div class="hotel-mode-item">
-          <h3>Bike body only · B&amp;K serviced</h3>
-          <p>No extra batteries are bundled with the bike body. B&amp;K supplies and maintains the fleet while guests pay for battery charges or swaps separately via the glafit SS app.</p>
+          <h3>Bike body supplied &amp; serviced</h3>
+          <p>B&amp;K delivers the glafit SS fleet and handles ongoing service and maintenance — zero battery ownership hassle for your property.</p>
         </div>
         <div class="hotel-mode-item">
-          <h3>50% battery charging profit share</h3>
-          <p>At 2 full charges/bike/day (৳240 revenue − ৳60 est. electricity = ৳180 net), your hotel earns <strong>৳90/bike/day</strong> (<strong>৳54,000/month</strong> across 20 bikes).</p>
+          <h3>Room packages &amp; lobby rentals</h3>
+          <p>Offer bikes from your front desk or bundle them into premium room tiers (up to the ৳690/day seasonal guest rent cap).</p>
         </div>
       </div>
     </div>
@@ -73,11 +73,7 @@
       <div class="compare-heading reveal">
         <div>
           <h2>Hotel profit calculator</h2>
-          <p>Model your monthly and annual profit with glafit SS bikes.</p>
-        </div>
-        <div class="trip-mode" role="group" aria-label="B2B plan">
-          <button data-hotel-plan="monthly" class="active" aria-pressed="true">Monthly lease (৳490)</button>
-          <button data-hotel-plan="per-rent" aria-pressed="false">Pay-per-rental (৳690)</button>
+          <p>Model your monthly and annual profit on our ৳490/day Monthly Fleet Lease.</p>
         </div>
       </div>
       <div class="trip-layout reveal">
@@ -92,7 +88,7 @@
           <input id="charges-per-day" type="range" min="0" max="3" step="0.5" value="2">
         </div>
         <div class="trip-result-panel" aria-live="polite" aria-atomic="true">
-          <div class="trip-result-top"><span id="hotel-plan-label">MONTHLY LEASE · ৳490 BASE</span><span>30-day month · 12 months</span></div>
+          <div class="trip-result-top"><span id="hotel-plan-label">MONTHLY LEASE · ৳490 BASE (FULL MONTH)</span><span>30-day month · 12 months</span></div>
           <div class="trip-outcome-row">
             <div><p>Projected yearly profit</p><strong id="yearly-result">৳20,88,000</strong></div>
           </div>
@@ -105,8 +101,18 @@
         </div>
       </div>
 
+      <details class="hotel-alt-plan reveal">
+        <summary>Prefer a pay-as-you-rent option instead of a monthly lease?</summary>
+        <div class="hotel-alt-body">
+          <p>If your property prefers to pay B&amp;K only on days a bike goes out on rent (no fixed monthly fee), we offer a flexible <strong>Pay-Per-Rental option at ৳690/rented day</strong> (bike body only, service included, seasonal guest rent cap <strong>৳890/day</strong>) plus the same 50% battery charging profit share.</p>
+          <div class="hotel-alt-actions">
+            <button type="button" class="inline-link" id="toggle-alt-plan" data-next-plan="per-rent">Preview ৳690 pay-per-rental in calculator →</button>
+          </div>
+        </div>
+      </details>
+
       <p class="hotel-terms-note reveal">
-        <strong>Seasonal terms &amp; projections:</strong> Base pricing covers the glafit SS bike body plus scheduled B&amp;K service &amp; maintenance; batteries are not included and are billed separately via the glafit SS app (৳120/full charge, est. ৳30 electricity cost, net profit split 50/50). Bikes are strictly for hotel guest rentals (not for resale). Seasonal guest rental caps apply (max ৳690/day on the ৳490 Monthly Lease; max ৳890/day on the ৳690 Pay-Per-Rental plan) for this season. Monthly Lease is billed for the full 30-day month regardless of idle days; figures shown are illustrative projections.
+        <strong>Seasonal terms &amp; projections:</strong> Base fee (৳490/bike/day) is billed for the full 30-day month and covers the glafit SS bike body plus scheduled B&amp;K service &amp; maintenance; batteries are not included and are billed separately via the glafit SS app (৳120/full charge, est. ৳30 electricity cost, net profit split 50/50). Bikes are strictly for hotel guest rentals (not for resale). Seasonal guest rental cap of ৳690/day applies on the ৳490 Monthly Lease for this season. Figures shown are illustrative projections.
       </p>
     </div>
   </section>
