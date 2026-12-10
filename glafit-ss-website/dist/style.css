@@ -321,7 +321,7 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
   position: relative;
   width: 100%;
   background: linear-gradient(90deg, #F8D59B 0%, #E2AE86 50%, #ECB37E 100%);
-  padding-top: clamp(64px, 5.2vw, 82px);
+  padding-top: 86px;
   line-height: 0;
 }
 .hotel-hero-banner img {
@@ -1955,7 +1955,7 @@ model-viewer#ss-model:active { cursor: grabbing; }
   position: relative;
   width: 100%;
   background: linear-gradient(90deg, #43b4f9 0%, #6ccaf8 50%, #45b3f8 100%);
-  padding-top: clamp(64px, 5.2vw, 82px);
+  padding-top: 86px;
   line-height: 0;
   overflow: hidden;
 }
@@ -2364,6 +2364,7 @@ body.partner-locked #footer {
   .nav-secondary { font-size: 13px; gap: 12px; }
   .nav-location { padding: 6px 10px; font-size: 12px; }
   .hero { padding-top: 76px; }
+  .rent-hero, .hotel-hero-banner { padding-top: 76px; }
   .partner-video-hero { min-height: clamp(260px, 64vw, 380px); }
   .stage-visual { aspect-ratio: 16 / 10; border-radius: 14px; }
   .spec-strip.two-col, .app-features { grid-template-columns: 1fr; }
