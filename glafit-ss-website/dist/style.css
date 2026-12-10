@@ -1953,12 +1953,10 @@ model-viewer#ss-model:active { cursor: grabbing; }
 /* Rent a Bike Dedicated Guest Page */
 .rent-hero {
   position: relative;
-  min-height: clamp(460px, 68vh, 660px);
-  display: flex;
-  align-items: center;
+  min-height: clamp(320px, 72vh, 720px);
   background: #0a0b0d;
   overflow: hidden;
-  padding: 124px 0 96px;
+  padding: 0;
 }
 .rent-hero-bg {
   position: absolute;
