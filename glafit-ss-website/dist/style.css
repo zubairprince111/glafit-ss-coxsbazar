@@ -2371,7 +2371,7 @@ body.partner-locked #footer {
   .nav-location { padding: 6px 10px; font-size: 12px; }
   .hero { padding-top: 72px; }
   .rent-hero, .hotel-hero-banner { padding-top: 68px; }
-  .rent-hero img { height: clamp(220px, 56vw, 300px); object-fit: cover; object-position: 49% center; }
+  .rent-hero img { height: clamp(185px, 49vw, 260px); object-fit: cover; object-position: 47% center; }
   .partner-video-hero { min-height: clamp(260px, 64vw, 380px); }
   .stage-visual { aspect-ratio: 16 / 10; border-radius: 14px; }
   .spec-strip.two-col, .app-features { grid-template-columns: 1fr; }
