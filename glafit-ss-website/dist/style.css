@@ -550,7 +550,7 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
   position: relative;
   z-index: 2;
   display: block;
-  height: clamp(114px, 11.8vw, 164px);
+  height: clamp(104px, 10.6vw, 148px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
