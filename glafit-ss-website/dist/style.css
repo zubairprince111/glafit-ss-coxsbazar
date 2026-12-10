@@ -1,4 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@800;900&family=Noto+Sans+Bengali:wght@700;800;900&family=Rubik:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@800;900&family=Noto+Sans+Bengali:wght@500;600;700;800;900&family=Rubik:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Shadhinata2';
+  src: url('fonts/Shadhinata2-Unicode.ttf?v=1') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Shadhinata2';
+  src: url('fonts/Shadhinata2-Unicode-Italic.ttf?v=1') format('truetype');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   --black: #0a0b0d;
@@ -14,7 +29,8 @@
   --blue-bright: #38bdf8;
   --sun: #f2c22e;
   --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --hotel-display: 'Rubik', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hotel-display: 'Shadhinata2', 'Noto Sans Bengali', 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hotel-body: 'Shadhinata2', 'Noto Sans Bengali', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --gutter: clamp(20px, 5vw, 72px);
   --maxw: 1240px;
@@ -457,11 +473,11 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
 .hotel-card-pill span {
   display: block;
   font-family: var(--hotel-display);
-  font-size: clamp(18px, 1.9vw, 24px);
-  font-weight: 800;
+  font-size: clamp(22px, 2.35vw, 30px);
+  font-weight: 700;
   font-style: italic;
-  letter-spacing: -.015em;
-  line-height: 1.08;
+  letter-spacing: 0;
+  line-height: 1.12;
   color: #ffffff;
   white-space: nowrap;
   text-shadow: 0 2px 0 rgba(2, 23, 56, .45);
@@ -469,11 +485,11 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
 
 .earning-kicker-sub {
   font-family: var(--hotel-display);
-  font-size: clamp(16px, 1.45vw, 19.5px);
-  font-weight: 800;
+  font-size: clamp(19px, 1.75vw, 24px);
+  font-weight: 700;
   color: #062b61;
-  letter-spacing: -.01em;
-  margin-bottom: 0;
+  letter-spacing: 0;
+  margin-bottom: 2px;
 }
 
 .earning-figure-wrap {
@@ -551,21 +567,21 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
 
 .earning-unit {
   font-family: var(--hotel-display);
-  font-size: clamp(18px, 1.65vw, 23px);
-  font-weight: 800;
+  font-size: clamp(21px, 1.95vw, 27px);
+  font-weight: 700;
   color: #062b61;
-  letter-spacing: -.015em;
+  letter-spacing: 0;
   margin-top: 8px;
 }
 
 .earning-card h3 {
   font-family: var(--hotel-display);
-  font-size: clamp(15px, 1.3vw, 17.5px);
-  font-weight: 700;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
   color: #083069;
-  letter-spacing: -.01em;
+  letter-spacing: 0;
   margin: 4px 0 12px;
-  line-height: 1.25;
+  line-height: 1.3;
   max-width: none;
 }
 
@@ -574,7 +590,7 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
   align-items: center;
   justify-content: center;
   transform: rotate(-1.3deg);
-  padding: 8px clamp(20px, 2.3vw, 30px);
+  padding: 8px clamp(22px, 2.5vw, 34px);
   border-radius: 14px;
   background: linear-gradient(180deg, #ffeb3b 0%, #f6c900 100%);
   border: 2.5px solid #ffffff;
@@ -584,19 +600,19 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
 }
 .earning-yellow-pill span {
   font-family: var(--hotel-display);
-  font-size: clamp(16.5px, 1.6vw, 22px);
-  font-weight: 800;
+  font-size: clamp(20px, 1.95vw, 26px);
+  font-weight: 700;
   color: #04214d;
-  letter-spacing: -.015em;
-  line-height: 1.15;
+  letter-spacing: 0;
+  line-height: 1.18;
 }
 
 .earning-card .earning-desc {
-  font-family: var(--body);
-  font-size: 14.5px;
-  line-height: 1.52;
+  font-family: var(--hotel-body);
+  font-size: 16.5px;
+  line-height: 1.56;
   color: #163661;
-  max-width: 60ch;
+  max-width: 56ch;
   margin-top: auto;
 }
 .earning-card .earning-desc strong {
@@ -632,14 +648,14 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
   padding: 7px clamp(16px, 1.8vw, 24px) 8px;
 }
 .hotel-card-pill-sm span {
-  font-size: clamp(15.5px, 1.55vw, 20px);
+  font-size: clamp(20px, 2vw, 26px);
 }
 .hotel-mode-item p {
-  font-family: var(--body);
-  font-size: 15px;
-  line-height: 1.52;
+  font-family: var(--hotel-body);
+  font-size: 16.5px;
+  line-height: 1.56;
   color: #163661;
-  max-width: 58ch;
+  max-width: 56ch;
 }
 
 /* 3. Edge-to-Edge Matte Black 3D Studio */
