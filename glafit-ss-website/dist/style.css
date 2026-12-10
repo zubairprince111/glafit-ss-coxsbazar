@@ -283,19 +283,36 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 .spec-strip span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--muted); }
 .stage-links { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
 
-/* Hotels Page — Full-Bleed ৳21 Lakh Annual Profit Banner & B2B Plans */
-.hotel-highlight-bleed {
-  width: 100%;
+/* Hotels Page — Full-Bleed Wave-Overlapped ৳21 Lakh Annual Profit Banner & B2B Plans */
+.tide-hero-to-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 4;
   margin: 0;
+  background: transparent;
+}
+.tide-hero-to-banner .tide-fill-back { fill: rgba(56, 189, 248, .34); }
+.tide-hero-to-banner .tide-fill-front { display: none; }
+.tide-hero-to-banner .tide-crest { stroke: rgba(0, 136, 232, .65); }
+
+.hotel-highlight-bleed {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  margin: calc(-1 * clamp(30px, 3.8vw, 54px)) 0 0;
   padding: 0;
-  background: var(--white);
-  overflow: hidden;
+  background: transparent;
   line-height: 0;
 }
+.hotel-highlight-bleed .wave-clip-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
 .hotel-highlight-bleed img {
   display: block;
   width: 100%;
   height: auto;
+  clip-path: url(#hotel-banner-wave);
+  -webkit-clip-path: url(#hotel-banner-wave);
 }
 .hotel-highlight-media {
   border-radius: 26px;
