@@ -1964,11 +1964,62 @@ model-viewer#ss-model:active { cursor: grabbing; }
   padding-top: 86px;
   line-height: 0;
   overflow: hidden;
+  transition: background .75s ease;
 }
-.rent-hero img {
+.rent-hero[data-active-slide="1"] {
+  background: linear-gradient(90deg, #faf3e7 0%, #fbf5ea 50%, #f8f0e2 100%);
+}
+.rent-hero-slides {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+}
+.rent-hero-slide {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .8s ease;
+  pointer-events: none;
+}
+.rent-hero-slide.is-active {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+}
+.rent-hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(10, 38, 71, .26);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .38);
+}
+.rent-hero-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .55);
+  cursor: pointer;
+  transition: width .3s ease, background .3s ease;
+}
+.rent-hero-dot.is-active {
+  width: 24px;
+  background: #ffffff;
 }
 .rent-hero-bg {
   position: absolute;
@@ -2371,7 +2422,10 @@ body.partner-locked #footer {
   .nav-location { padding: 6px 10px; font-size: 12px; }
   .hero { padding-top: 72px; }
   .rent-hero, .hotel-hero-banner { padding-top: 68px; }
-  .rent-hero img { height: clamp(185px, 49vw, 260px); object-fit: cover; object-position: 47% center; }
+  .rent-hero-slides { aspect-ratio: auto; height: clamp(185px, 49vw, 260px); }
+  .rent-hero-slide.rent-slide-1 { object-fit: cover; object-position: 47% center; }
+  .rent-hero-slide.rent-slide-2 { object-fit: contain; object-position: center center; background: linear-gradient(180deg, #faf3e7 0%, #faf3e7 68%, #bce5f8 100%); }
+  .rent-hero-dots { bottom: 8px; padding: 5px 8px; }
   .partner-video-hero { min-height: clamp(260px, 64vw, 380px); }
   .stage-visual { aspect-ratio: 16 / 10; border-radius: 14px; }
   .spec-strip.two-col, .app-features { grid-template-columns: 1fr; }

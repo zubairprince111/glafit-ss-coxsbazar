@@ -293,8 +293,36 @@ if (mapEl && typeof L !== 'undefined') {
   }
 }
 
-/* Quick WhatsApp booking composer on Rent a Bike page */
+/* Quick WhatsApp booking composer & 6s hero slideshow on Rent a Bike page */
 if (page === 'rent') {
+  const heroSlider = document.querySelector('#rent-hero-slider');
+  const heroSlides = heroSlider ? [...heroSlider.querySelectorAll('.rent-hero-slide')] : [];
+  const heroDots = heroSlider ? [...heroSlider.querySelectorAll('.rent-hero-dot')] : [];
+  if (heroSlider && heroSlides.length > 1) {
+    let activeSlide = 0;
+    let slideTimer;
+    const showSlide = idx => {
+      activeSlide = (idx + heroSlides.length) % heroSlides.length;
+      heroSlider.dataset.activeSlide = String(activeSlide);
+      heroSlides.forEach((img, i) => img.classList.toggle('is-active', i === activeSlide));
+      heroDots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === activeSlide);
+        dot.setAttribute('aria-selected', String(i === activeSlide));
+      });
+    };
+    const startLoop = () => {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => showSlide(activeSlide + 1), 6000);
+    };
+    heroDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.slide) || 0);
+        startLoop();
+      });
+    });
+    startLoop();
+  }
+
   const bikesSel = document.querySelector('#rent-bikes');
   const daysSel = document.querySelector('#rent-days');
   const areaSel = document.querySelector('#rent-area');
