@@ -1,10 +1,16 @@
 'use strict';
 const page = document.body.dataset.page;
+const isBn = page === 'hotels';
 const current = name => page === name ? ' aria-current="page"' : '';
+const toBnDigits = val => String(val).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
-document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K home"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="hotels.html"${current('hotels')}>For hotels</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
+document.querySelector('#header').innerHTML = isBn
+  ? `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K হোম"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="সাইট নেভিগেশন"><a href="index.html#discover"${current('home')}>glafit SS</a><a href="hotels.html"${current('hotels')}>হোটেল পার্টনারশিপ</a></nav><span class="nav-location" aria-label="কক্সবাজার, বাংলাদেশ"><span>কক্সবাজার</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`
+  : `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K home"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="hotels.html"${current('hotels')}>For hotels</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
 
-document.querySelector('#footer').innerHTML = `<div class="footer-inner"><a class="footer-hero-brand" href="index.html" aria-label="B&amp;K home"><span class="footer-wordmark-xl">B<span class="brand-amp">&amp;</span>K</span></a><div class="footer-bottom"><p>© ${new Date().getFullYear()} B&amp;K · Cox’s Bazar</p><p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div></div>`;
+document.querySelector('#footer').innerHTML = isBn
+  ? `<div class="footer-inner"><a class="footer-hero-brand" href="index.html" aria-label="B&amp;K হোম"><span class="footer-wordmark-xl">B<span class="brand-amp">&amp;</span>K</span></a><div class="footer-bottom"><p>© ${toBnDigits(new Date().getFullYear())} B&amp;K · কক্সবাজার</p><p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div></div>`
+  : `<div class="footer-inner"><a class="footer-hero-brand" href="index.html" aria-label="B&amp;K home"><span class="footer-wordmark-xl">B<span class="brand-amp">&amp;</span>K</span></a><div class="footer-bottom"><p>© ${new Date().getFullYear()} B&amp;K · Cox’s Bazar</p><p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div></div>`;
 
 /* Smooth animated ocean wave transitions */
 document.querySelectorAll('[data-tide]').forEach(node => {
@@ -16,7 +22,10 @@ const specs = [
   ['Chassis & equipment'],['Frame','Heavy-duty steel exoskeleton'],['Front brake','220 mm ventilated disc, dual-piston caliper'],['Rear brake','130 mm drum brake'],['Tyres','14-inch tubeless, 90/90 R14'],['Headlamp','12 V LED projector with DRL'],['Display','Digital LED display'],
   ['Dimensions'],['Overall size','2000 × 740 × 1250 mm'],['Wheelbase','1360 mm'],['Ground clearance','160 mm'],['Seat height','815 mm'],['Kerb weight','106 kg'],['Maximum payload','200 kg']
 ];
-document.querySelector('#dialogs').innerHTML = `<dialog id="specs-dialog" class="modal" aria-labelledby="specs-title"><div class="modal-inner"><button class="close-modal" aria-label="Close specifications">×</button><h2 id="specs-title">Specifications</h2><table class="spec-grid"><caption class="sr-only">glafit SS specifications</caption><tbody>${specs.map(row => row.length === 1 ? `<tr class="spec-category"><th colspan="2">${row[0]}</th></tr>` : `<tr><th scope="row">${row[0]}</th><td>${row[1]}</td></tr>`).join('')}</tbody></table><p class="fine-print">Source: glafit SS catalogue. Actual range depends on rider load, speed, and road conditions.</p><a class="inline-link" href="assets/glafit-ss-catalogue.pdf" target="_blank" rel="noopener">Download catalogue PDF →</a></div></dialog><dialog id="enquiry-dialog" class="modal" aria-labelledby="enquiry-title"><div class="modal-inner"><button class="close-modal" aria-label="Close partnership enquiry">×</button><h2 id="enquiry-title">Partner with B&amp;K</h2><p class="enquiry-intro">Share a few details about your Cox’s Bazar property and we’ll draft an email to B&amp;K.</p><form class="enquiry-form" id="enquiry-form"><label class="form-field">Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label class="form-field">Work email<input name="email" autocomplete="email" type="email" required maxlength="150" placeholder="you@yourhotel.com"></label><label class="form-field">Hotel or property<input name="hotel" autocomplete="organization" required maxlength="150" placeholder="Property name"></label><label class="form-field">Phone (optional)<input name="phone" autocomplete="tel" type="tel" maxlength="40" placeholder="+880"></label><label class="form-field full">Notes<textarea name="message" rows="3" maxlength="1500" placeholder="Room packages, lobby rentals, or charging station…"></textarea></label><button class="btn btn-dark" type="submit">Create email enquiry</button><p id="enquiry-status" class="enquiry-status" role="status"></p></form></div></dialog>`;
+const enquiryDialogHtml = isBn
+  ? `<dialog id="enquiry-dialog" class="modal" aria-labelledby="enquiry-title"><div class="modal-inner"><button class="close-modal" aria-label="ফর্ম বন্ধ করুন">×</button><h2 id="enquiry-title">B&amp;K-এর সাথে পার্টনারশিপ করুন</h2><p class="enquiry-intro">কক্সবাজারে আপনার হোটেলের কয়েকটি তথ্য দিন, আমরা B&amp;K-এর জন্য একটি ইমেইল ড্রাফট তৈরি করে দেব।</p><form class="enquiry-form" id="enquiry-form"><label class="form-field">আপনার নাম<input name="name" autocomplete="name" required maxlength="100" placeholder="পূর্ণ নাম"></label><label class="form-field">অফিসিয়াল ইমেইল<input name="email" autocomplete="email" type="email" required maxlength="150" placeholder="you@yourhotel.com"></label><label class="form-field">হোটেল বা প্রপার্টির নাম<input name="hotel" autocomplete="organization" required maxlength="150" placeholder="হোটেলের নাম"></label><label class="form-field">ফোন নম্বর (ঐচ্ছিক)<input name="phone" autocomplete="tel" type="tel" maxlength="40" placeholder="+880"></label><label class="form-field full">অতিরিক্ত তথ্য<textarea name="message" rows="3" maxlength="1500" placeholder="বাইকের সংখ্যা, রুম প্যাকেজ বা চার্জিং স্টেশন…"></textarea></label><button class="btn btn-dark" type="submit">ইমেইল পাঠান</button><p id="enquiry-status" class="enquiry-status" role="status"></p></form></div></dialog>`
+  : `<dialog id="enquiry-dialog" class="modal" aria-labelledby="enquiry-title"><div class="modal-inner"><button class="close-modal" aria-label="Close partnership enquiry">×</button><h2 id="enquiry-title">Partner with B&amp;K</h2><p class="enquiry-intro">Share a few details about your Cox’s Bazar property and we’ll draft an email to B&amp;K.</p><form class="enquiry-form" id="enquiry-form"><label class="form-field">Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label><label class="form-field">Work email<input name="email" autocomplete="email" type="email" required maxlength="150" placeholder="you@yourhotel.com"></label><label class="form-field">Hotel or property<input name="hotel" autocomplete="organization" required maxlength="150" placeholder="Property name"></label><label class="form-field">Phone (optional)<input name="phone" autocomplete="tel" type="tel" maxlength="40" placeholder="+880"></label><label class="form-field full">Notes<textarea name="message" rows="3" maxlength="1500" placeholder="Room packages, lobby rentals, or charging station…"></textarea></label><button class="btn btn-dark" type="submit">Create email enquiry</button><p id="enquiry-status" class="enquiry-status" role="status"></p></form></div></dialog>`;
+document.querySelector('#dialogs').innerHTML = `<dialog id="specs-dialog" class="modal" aria-labelledby="specs-title"><div class="modal-inner"><button class="close-modal" aria-label="Close specifications">×</button><h2 id="specs-title">Specifications</h2><table class="spec-grid"><caption class="sr-only">glafit SS specifications</caption><tbody>${specs.map(row => row.length === 1 ? `<tr class="spec-category"><th colspan="2">${row[0]}</th></tr>` : `<tr><th scope="row">${row[0]}</th><td>${row[1]}</td></tr>`).join('')}</tbody></table><p class="fine-print">Source: glafit SS catalogue. Actual range depends on rider load, speed, and road conditions.</p><a class="inline-link" href="assets/glafit-ss-catalogue.pdf" target="_blank" rel="noopener">Download catalogue PDF →</a></div></dialog>${enquiryDialogHtml}`;
 
 const header = document.querySelector('#header');
 let ticking = false;
@@ -148,7 +157,7 @@ if (page === 'hotels') {
   const currency = value => {
     const rounded = Math.round(value);
     const sign = rounded < 0 ? '−' : '';
-    return `${sign}৳${Math.abs(rounded).toLocaleString('en-IN')}`;
+    return `${sign}৳${toBnDigits(Math.abs(rounded).toLocaleString('en-IN'))}`;
   };
   const fleet = document.querySelector('#fleet');
   const utilisation = document.querySelector('#utilisation');
@@ -156,8 +165,8 @@ if (page === 'hotels') {
   const chargesPerDay = document.querySelector('#charges-per-day');
   const altToggle = document.querySelector('#toggle-alt-plan');
   const PLANS = {
-    monthly: { base: 490, max: 690, label: 'Monthly plan · ৳490/day' },
-    'per-rent': { base: 690, max: 890, label: 'Pay-per-rental · ৳690/day' }
+    monthly: { base: 490, max: 690, label: 'মাসিক প্ল্যান · ৳৪৯০/দিন' },
+    'per-rent': { base: 690, max: 890, label: 'পে-পার-রেন্টাল · ৳৬৯০/দিন' }
   };
   let activePlan = 'monthly';
 
@@ -167,14 +176,14 @@ if (page === 'hotels') {
     rate.min = String(cfg.base);
     rate.max = String(cfg.max);
     rate.value = String(cfg.max);
-    document.querySelector('#rate-cap-label').textContent = `৳${cfg.max}`;
+    document.querySelector('#rate-cap-label').textContent = `৳${toBnDigits(cfg.max)}`;
     document.querySelector('#hotel-plan-label').textContent = cfg.label;
     if (altToggle) {
       const next = planKey === 'monthly' ? 'per-rent' : 'monthly';
       altToggle.dataset.nextPlan = next;
       altToggle.textContent = next === 'per-rent'
-        ? 'Preview ৳690 pay-per-rental in calculator →'
-        : '← Switch back to ৳490 Monthly Fleet Lease';
+        ? 'ক্যালকুলেটরে ৳৬৯০ পে-পার-রেন্টাল দেখুন →'
+        : '← ৳৪৯০ মাসিক ফ্লিট লিজে ফিরে যান';
     }
     calculate();
   }
@@ -195,11 +204,11 @@ if (page === 'hotels') {
     const monthlyProfit = rentalProfit + chargingShare;
     const yearlyProfit = monthlyProfit * 12;
 
-    document.querySelector('#fleet-value').textContent = fleetSize;
-    document.querySelector('#utilisation-value').textContent = `${use}%`;
+    document.querySelector('#fleet-value').textContent = toBnDigits(fleetSize);
+    document.querySelector('#utilisation-value').textContent = `${toBnDigits(use)}%`;
     document.querySelector('#guest-rate-value').textContent = currency(dailyRate);
-    document.querySelector('#charges-per-day-value').textContent = charges;
-    document.querySelector('#days-result').textContent = rentedDays.toLocaleString('en-IN', { maximumFractionDigits: 1 });
+    document.querySelector('#charges-per-day-value').textContent = toBnDigits(charges);
+    document.querySelector('#days-result').textContent = toBnDigits(rentedDays.toLocaleString('en-IN', { maximumFractionDigits: 1 }));
     document.querySelector('#rental-result').textContent = currency(rentalProfit);
     document.querySelector('#charging-result').textContent = currency(chargingShare);
     document.querySelector('#total-result').textContent = currency(monthlyProfit);
