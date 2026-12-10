@@ -37,7 +37,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--white);
@@ -46,7 +46,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; color: inherit; }
@@ -2042,31 +2042,89 @@ model-viewer#ss-model:active { cursor: grabbing; }
   #header { top: 10px; left: 10px; right: 10px; height: 56px; border-radius: 12px; }
   .header-inner { padding: 0 10px 0 14px; gap: 10px; }
   .brand-logo { height: 24px; }
-  .nav-right { gap: 12px; }
-  .nav-secondary { font-size: 13px; gap: 14px; }
+  .nav-right { gap: 10px; }
+  .nav-secondary { font-size: 13px; gap: 12px; }
   .nav-location { padding: 6px 10px; font-size: 12px; }
   .hero { padding-top: 76px; }
+  .partner-video-hero { padding-top: 76px; }
+  .partner-video-overlay { padding: 20px 0 46px; }
   .stage-visual { aspect-ratio: 16 / 10; border-radius: 14px; }
   .spec-strip.two-col, .app-features { grid-template-columns: 1fr; }
-  model-viewer#ss-model { height: 380px; }
-  .studio-controls-bar { flex-direction: column; align-items: stretch; }
-  .studio-views { justify-content: center; }
+  model-viewer#ss-model { height: 360px; }
+  .studio-controls-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .studio-views { justify-content: center; flex-wrap: wrap; }
   .studio-actions { justify-content: center; }
+  .switcher-stats { gap: 28px; flex-wrap: wrap; }
+  .app-phone-backdrop { min-height: 320px; padding: 20px; }
+  .phone-cutout { max-height: 320px; }
+  .phone-cutout-pop { max-height: 300px; }
+  .app-pop-card { padding: 28px 20px; border-radius: 22px; }
+  .stations-card { padding: 20px 16px; border-radius: 22px; }
+  .marine-leaflet-map { height: clamp(300px, 76vw, 400px); }
+  .station-marker { width: 36px; height: 36px; }
+  .map-fit-btn { top: 10px; right: 10px; padding: 7px 12px; font-size: 12px; }
+  .trip-input-panel input[type=range]::-webkit-slider-thumb { width: 24px; height: 24px; }
+  .trip-input-panel input[type=range]::-moz-range-thumb { width: 22px; height: 22px; }
   .trip-mobile-live {
-    position: sticky; top: 74px; z-index: 24; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px;
+    position: sticky; top: 72px; z-index: 24; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px;
     padding: 12px 14px; margin-bottom: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
   }
   .trip-mobile-live span { font-size: 11px; color: var(--muted); display: block; }
   .trip-mobile-live strong { font-family: var(--display); font-size: 19px; color: var(--blue); }
   .trip-mobile-live > div:nth-child(2) strong { color: var(--ink); }
   .trip-mobile-live > a { font-size: 12px; color: var(--blue); }
+  .trip-result-panel { padding: 22px 18px; }
+  .hotel-cards-stage { padding: 40px 0 48px; }
+  .earning-card { padding: 34px 18px 22px; border-radius: 20px; }
+  .hotel-zero-card { padding: 34px 18px 22px; border-radius: 20px; }
+  .hotel-mode-item { padding: 30px 18px 20px; border-radius: 20px; }
+  .hotel-card-pill { top: -19px; padding: 7px 16px 8px; }
+  .hotel-card-pill span { font-size: clamp(16.5px, 4.4vw, 22px); }
+  .hotel-card-pill-sm { top: -17px; padding: 6px 14px 7px; }
+  .hotel-card-pill-sm span { font-size: clamp(15.5px, 4.1vw, 20px); }
+  .earning-figure-wrap { padding: 2px 26px; max-width: 100%; }
+  .earning-figure-art { height: auto; width: 100%; max-height: 104px; }
+  .earning-spark.spark-left { left: -2px; width: 22px; }
+  .earning-spark.spark-right { right: -2px; width: 26px; }
+  .earning-yellow-pill { padding: 7px 16px; }
+  .earning-yellow-pill span { font-size: clamp(15.5px, 4.2vw, 20px); }
+  .hotel-trial-section { padding: 20px 0 56px; }
+  .hotel-trial-banner { padding: 44px 18px 28px; border-radius: 22px; }
+  .hotel-trial-pill { top: -19px; padding: 7px 18px 8px; }
+  .hotel-trial-pill span { font-size: clamp(16.5px, 4.3vw, 21px); }
+  .hotel-trial-badge-col { padding: 20px 14px; border-radius: 18px; }
+  .trial-figure-wrap { padding: 4px 26px; }
+  .trial-big-num { font-size: clamp(54px, 14vw, 84px); -webkit-text-stroke: 7px #063878; }
+  .trial-big-num::before { -webkit-text-stroke: 7px #032556; }
+  .hotel-trial-points li { font-size: 13.5px; padding: 6px 12px; }
+  .footer-coxs-scene { --footer-h: clamp(210px, 56vw, 340px); }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 6px; padding: 14px 16px; }
   .enquiry-form { grid-template-columns: 1fr; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
-  .footer-bottom { flex-direction: column; }
+}
+
+@media (max-width: 520px) {
+  .spec-strip { gap: 20px 16px; }
+  .trip-input-grid { grid-template-columns: 1fr; }
+  .trip-outcome-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .trip-outcome-row > div > strong { font-size: clamp(34px, 9.5vw, 48px); }
+  .trip-price-pair { gap: 12px; }
+  .trip-price-pair strong { font-size: clamp(22px, 6.4vw, 30px); }
+  .trip-qty-input { width: 82px; font-size: 22px; padding: 4px 10px; }
+  .trip-distance-label { font-size: 14px; gap: 8px; }
+  .trip-distance-label output { font-size: 23px; }
+  .trip-cost-breakdown > div { font-size: 13.5px; gap: 8px; }
+  .store-buttons { flex-direction: column; align-items: stretch; }
+  .store-btn { justify-content: center; }
+  .promo-popup-modal,
+  .promo-popup-frame img { max-width: calc(100vw - 24px); max-height: 84svh; }
+  .promo-popup-close { width: 40px; height: 40px; top: 10px; right: 10px; }
 }
 
 @media (max-width: 440px) {
+  .brand-wordmark { font-size: 22px; }
+  .nav-secondary { font-size: 12.5px; gap: 10px; }
   .nav-location span { display: none; }
   .nav-location { padding: 7px; }
 }
