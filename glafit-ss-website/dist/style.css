@@ -293,15 +293,15 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
   margin: 0;
   background: transparent;
 }
-.tide-hero-to-banner .tide-fill-back { fill: rgba(56, 189, 248, .34); }
+.tide-hero-to-banner .tide-fill-back { fill: rgba(56, 189, 248, .32); }
 .tide-hero-to-banner .tide-fill-front { display: none; }
-.tide-hero-to-banner .tide-crest { stroke: rgba(0, 136, 232, .65); }
+.tide-hero-to-banner .tide-crest { display: none; }
 
 .hotel-highlight-bleed {
   position: relative;
   z-index: 6;
   width: 100%;
-  margin: calc(-1 * clamp(30px, 3.8vw, 54px)) 0 0;
+  margin: -3.8vw 0 0;
   padding: 0;
   background: transparent;
   line-height: 0;
