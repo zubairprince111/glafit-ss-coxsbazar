@@ -283,7 +283,19 @@ h3 { font-size: 22px; letter-spacing: -.025em; }
 .spec-strip span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--muted); }
 .stage-links { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
 
-/* Hotels Page — High-Impact ৳21 Lakh Annual Profit Highlight & B2B Plans */
+/* Hotels Page — High-Impact ৳21 Lakh Annual Profit Banner & B2B Plans */
+.hotel-highlight-media {
+  border-radius: 26px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  background: var(--sand);
+}
+.hotel-highlight-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .hotel-highlight-banner {
   background: var(--black);
   color: var(--white);
