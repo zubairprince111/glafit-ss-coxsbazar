@@ -6,9 +6,36 @@ const toBnDigits = val => String(val).replace(/\d/g, d => '০১২৩৪৫৬
 
 document.querySelector('#header').innerHTML = `<div class="header-inner"><div class="nav-left"><a class="wordmark" href="index.html" aria-label="B&amp;K home"><span class="brand-wordmark">B<span class="brand-amp">&amp;</span>K</span></a></div><div class="nav-right"><nav class="nav-secondary" aria-label="Site navigation"><a href="index.html#discover"${current('home')}>The SS</a><a href="hotels.html"${current('hotels')}>Partnership</a></nav><span class="nav-location" aria-label="Cox’s Bazar, Bangladesh"><span>Cox’s Bazar</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div></div>`;
 
-document.querySelector('#footer').innerHTML = isBn
-  ? `<div class="footer-inner"><a class="footer-hero-brand" href="index.html" aria-label="B&amp;K হোম"><span class="footer-wordmark-xl">B<span class="brand-amp">&amp;</span>K</span></a><div class="footer-bottom"><p>© ${toBnDigits(new Date().getFullYear())} B&amp;K · কক্সবাজার</p><p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div></div>`
-  : `<div class="footer-inner"><a class="footer-hero-brand" href="index.html" aria-label="B&amp;K home"><span class="footer-wordmark-xl">B<span class="brand-amp">&amp;</span>K</span></a><div class="footer-bottom"><p>© ${new Date().getFullYear()} B&amp;K · Cox’s Bazar</p><p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div></div>`;
+const footerCopy = isBn
+  ? `<p>© ${toBnDigits(new Date().getFullYear())} B&amp;K · কক্সবাজার</p>`
+  : `<p>© ${new Date().getFullYear()} B&amp;K · Cox’s Bazar</p>`;
+
+document.querySelector('#footer').innerHTML = `
+  <div class="footer-coxs-scene">
+    <div class="footer-sun-glow" aria-hidden="true"></div>
+    <div class="footer-birds" aria-hidden="true">
+      <svg class="footer-bird bird-1" viewBox="0 0 42 18" width="42" height="18"><path d="M2 12 Q11 2 21 10 Q31 2 40 12" fill="none" stroke="rgba(255,236,204,.72)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="footer-bird bird-2" viewBox="0 0 34 15" width="34" height="15"><path d="M2 10 Q9 2 17 8 Q25 2 32 10" fill="none" stroke="rgba(255,236,204,.58)" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="footer-bird bird-3" viewBox="0 0 28 13" width="28" height="13"><path d="M2 9 Q8 2 14 7 Q20 2 26 9" fill="none" stroke="rgba(255,236,204,.5)" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </div>
+    <div class="footer-sea-waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 34 Q180 18 360 34 T720 34 T1080 34 T1440 34 V80 H0 Z" fill="rgba(56,189,248,.12)"/><path d="M0 48 Q240 32 480 48 T960 48 T1440 48 V80 H0 Z" fill="rgba(255,209,122,.10)"/></svg>
+    </div>
+    <div class="footer-sampan-track" aria-hidden="true">
+      <img class="footer-sampan" src="assets/footer-sampan.png?v=1" alt="" width="483" height="253" loading="lazy">
+    </div>
+    <div class="footer-rider-track" aria-hidden="true">
+      <div class="footer-rider-bob">
+        <img class="footer-rider" src="assets/footer-rider.png?v=1" alt="" width="334" height="352" loading="lazy">
+      </div>
+    </div>
+    <div class="footer-brand-stage">
+      <a class="footer-hero-brand" href="index.html" aria-label="${isBn ? 'B&amp;K হোম' : 'B&amp;K home'}"><span class="footer-wordmark-xl">B<span class="brand-amp">&amp;</span>K</span></a>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-bottom">${footerCopy}<p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div>
+  </div>`;
 
 /* Smooth animated ocean wave transitions */
 document.querySelectorAll('[data-tide]').forEach(node => {
