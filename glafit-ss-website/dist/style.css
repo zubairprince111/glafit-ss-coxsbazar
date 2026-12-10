@@ -648,6 +648,81 @@ body[data-page="hotels"] .tide-white-to-sand { background: #f8ebdc; }
   gap: clamp(18px, 2vw, 28px);
   margin-top: clamp(36px, 3.8vw, 46px);
 }
+
+/* Full-width Zero Investment Card inside Hotel Cards Stage */
+.hotel-zero-card {
+  position: relative;
+  margin-top: clamp(38px, 4vw, 48px);
+  background: linear-gradient(180deg, #fff1e2 0%, #fde6cd 62%, #fcdfc0 100%);
+  border: 2px solid #083978;
+  border-radius: 24px;
+  padding: clamp(36px, 3.6vw, 44px) clamp(24px, 3vw, 42px) clamp(24px, 2.6vw, 32px);
+  box-shadow: 0 16px 36px rgba(7, 42, 92, .10), inset 0 1px 0 rgba(255, 255, 255, .78);
+  transition: transform .26s ease, box-shadow .26s ease;
+}
+.hotel-zero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px rgba(7, 42, 92, .14), inset 0 1px 0 rgba(255, 255, 255, .84);
+}
+.hotel-zero-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+}
+.hotel-zero-main h3 {
+  font-family: var(--hotel-display);
+  font-size: clamp(22px, 2.25vw, 30px);
+  font-weight: 700;
+  color: #052659;
+  line-height: 1.24;
+  margin-bottom: 10px;
+}
+.hotel-zero-main p {
+  font-family: var(--hotel-body);
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: #163661;
+  max-width: 58ch;
+}
+.hotel-zero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.hotel-zero-yellow {
+  margin-bottom: 0;
+}
+.hotel-zero-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.hotel-zero-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  border: 1.5px solid rgba(8, 57, 120, .28);
+  font-family: var(--hotel-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #062b61;
+}
+.hotel-zero-chips li::before {
+  content: '✓';
+  color: #0077cc;
+  font-weight: 900;
+  font-size: 13px;
+}
 .hotel-mode-item {
   position: relative;
   display: flex;
@@ -1936,7 +2011,9 @@ model-viewer#ss-model:active { cursor: grabbing; }
   .partner-video-overlay { position: static; transform: none; padding: 28px 0 64px; background: var(--black); }
   .partner-video-copy h1 { white-space: normal; text-shadow: none; }
   .spec-strip { grid-template-columns: repeat(2, 1fr); }
-  .app-grid, .app-pop-card, .hotel-earnings-grid, .hotel-modes-grid, .hotel-trial-grid, .trip-layout, .partner-split-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
+  .app-grid, .app-pop-card, .hotel-earnings-grid, .hotel-modes-grid, .hotel-zero-body, .hotel-trial-grid, .trip-layout, .partner-split-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hotel-zero-main { text-align: center; }
+  .hotel-zero-main p { margin-inline: auto; }
   .hotel-trial-pill { left: 50%; transform: translateX(-50%) rotate(-2deg); }
   .hotel-trial-copy { text-align: center; }
   .hotel-trial-copy p { margin-inline: auto; }
