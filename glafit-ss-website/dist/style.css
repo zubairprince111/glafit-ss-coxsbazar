@@ -1461,17 +1461,17 @@ model-viewer#ss-model:active { cursor: grabbing; }
 .footer-sampan-track {
   position: absolute;
   left: -18%;
-  bottom: 17.5%;
+  bottom: 24.5%;
   z-index: 3;
   pointer-events: none;
   will-change: transform;
   animation: sampanSail 34s linear -8s infinite;
 }
 .footer-sampan {
-  width: clamp(92px, 11.5vw, 162px);
+  width: clamp(68px, 8.4vw, 120px);
   height: auto;
   display: block;
-  filter: drop-shadow(0 6px 10px rgba(7, 22, 46, .34));
+  filter: drop-shadow(0 5px 8px rgba(7, 22, 46, .34));
   animation: sampanBob 4.2s ease-in-out infinite;
   transform-origin: center 80%;
 }

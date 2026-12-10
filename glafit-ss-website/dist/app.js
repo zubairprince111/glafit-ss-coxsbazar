@@ -29,9 +29,6 @@ document.querySelector('#footer').innerHTML = `
         <img class="footer-rider" src="assets/footer-rider.png?v=1" alt="" width="334" height="352" loading="lazy">
       </div>
     </div>
-    <div class="footer-brand-stage">
-      <a class="footer-hero-brand" href="index.html" aria-label="${isBn ? 'B&amp;K হোম' : 'B&amp;K home'}"><span class="footer-wordmark-xl">B<span class="brand-amp">&amp;</span>K</span></a>
-    </div>
   </div>
   <div class="footer-bar">
     <div class="footer-bottom">${footerCopy}<p><a href="mailto:info@glafit.com.bd">info@glafit.com.bd</a></p></div>
